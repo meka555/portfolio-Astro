@@ -1,0 +1,62 @@
+const yearSelect = document.getElementById("filter-year") as HTMLSelectElement | null;
+const genreSelect = document.getElementById("filter-genre") as HTMLSelectElement | null;
+const sortSelect = document.getElementById("sort-order") as HTMLSelectElement | null;
+const worksContainer = document.querySelector<HTMLElement>(".works-grid, .works-list");
+const workItems = Array.from(document.querySelectorAll<HTMLElement>(".work-item"));
+const noWorksMessage = document.getElementById("no-works-message") as HTMLElement | null;
+
+function sortWorks() {
+  if (!worksContainer || !sortSelect) return;
+
+  const mode = sortSelect.value; // "desc"（新しい順） | "asc"（古い順）
+  const sorted = [...workItems].sort((a, b) => {
+    const dateA = a.dataset.date ?? "0000-00";
+    const dateB = b.dataset.date ?? "0000-00";
+    return mode === "desc"
+      ? dateB.localeCompare(dateA)
+      : dateA.localeCompare(dateB);
+  });
+
+  sorted.forEach((item) => {
+    worksContainer.appendChild(item);
+  });
+}
+
+function filterWorks() {
+  const selectedYear = yearSelect?.value ?? "all";
+  const selectedGenre = genreSelect?.value ?? "all";
+  let visibleCount = 0;
+
+  workItems.forEach((item) => {
+    const itemYear = item.dataset.year ?? "";
+    const itemGenres = (item.dataset.genre ?? "").split(" ");
+
+    const matchYear = selectedYear === "all" || itemYear === selectedYear;
+    const matchGenre =
+      selectedGenre === "all" || itemGenres.includes(selectedGenre);
+
+    if (matchYear && matchGenre) {
+      item.classList.remove("hidden");
+      visibleCount += 1;
+    } else {
+      item.classList.add("hidden");
+    }
+  });
+
+  if (noWorksMessage) {
+    if (visibleCount === 0) {
+      noWorksMessage.classList.remove("hidden");
+    } else {
+      noWorksMessage.classList.add("hidden");
+    }
+  }
+}
+
+function updateWorks() {
+  sortWorks();
+  filterWorks();
+}
+
+yearSelect?.addEventListener("change", updateWorks);
+genreSelect?.addEventListener("change", updateWorks);
+sortSelect?.addEventListener("change", updateWorks);

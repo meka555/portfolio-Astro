@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import WorkCard from '../components/WorkCard.astro';
+const works = await getCollection("works");
+
+const getSortDate = (work: (typeof works)[number]) =>
+  work.data.date ?? (work.data.year ? `${work.data.year}-00` : "0000-00");
+
+const sortedWorks = [...works].sort((a, b) =>
+  getSortDate(b).localeCompare(getSortDate(a))
+);
+---
+
+<Layout title="過去作品 | 自分のサイト">
+
+    <h2>Works</h2>
+
+    <div class="filter-controls">
+        <label>
+            年代：
+            <select id="filter-year">
+                <option value="all">すべて</option>
+                <option value="2026">2026年</option>
+                <option value="2025">2025年</option>
+            </select>
+        </label>
+
+        <label>
+            ジャンル：
+            <select id="filter-genre">
+                <option value="all">すべて</option>
+                <option value="music">楽曲</option>
+                <option value="movie">映像</option>
+                <option value="programming">PG</option>
+                <option value="illust">イラスト</option>
+            </select>
+        </label>
+
+        <label>
+          並び順：
+          <select id="sort-order">
+            <option value="desc">新しい順</option>
+            <option value="asc">古い順</option>
+          </select>
+        </label>
+    </div>
+    
+    <div class="works-grid">
+        {works.map((work) => (
+        <WorkCard
+            title={work.data.title}
+            description={work.data.description}
+            image={work.data.image}
+            youtube_url={work.data.youtube_url}
+            twitter_url= {work.data.twitter_url}
+            GitHub_url={work.data.GitHub_url}
+            year={work.data.year}
+            date={work.data.date}
+            genre={work.data.genre}
+            tools={work.data.tools}
+        />
+        ))}
+    </div>
+
+    <p id="no-works-message" class="no-works-message hidden">
+        条件に一致する作品が見つかりませんでした。
+    </p>
+
+    <dialog id="work-modal" class="work-modal">
+    <div class="work-modal-content">
+      <button type="button" id="work-modal-close" class="work-modal-close" aria-label="閉じる">
+        ×
+      </button>
+      <img id="modal-image" src="" alt="" class="work-modal-image" />
+      <div class="work-modal-body">
+        <span id="modal-meta" class="work-meta"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-description"></p>
+        <p id="modal-tools" class="work-modal-tools"></p>
+        <div id="modal-links" class="work-links">
+          <a id="modal-youtube" href="" target="_blank" rel="noopener noreferrer" class="link-btn youtube-btn">
+            ▶ YouTubeで見る
+          </a>
+          <a id="modal-twitter" href="" target="_blank" rel="noopener noreferrer" class="link-btn twitter-btn">
+            ▶ Twitterで見る
+          </a>
+          <a id="modal-github" href="" target="_blank" rel="noopener noreferrer" class="link-btn GitHub-btn">
+            ▶ GitHubで見る
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</Layout>
+
+<script src="../scripts/filter.ts"></script>
+<script src="../scripts/workModal.ts"></script>
