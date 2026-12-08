@@ -1,5 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const skillGroups = [
+    { category: "システム", skills: ["VS Code"] },
+    { category: "楽曲", skills: ["FL Studio", "MuseScore", "Voisona"] },
+    { category: "映像", skills: ["AviUtl2", "Lyrica"] },
+    { category: "イラスト", skills: ["アイビスペイント"] },
+    { category: "その他", skills: ["ピアノ"] },
+];
 ---
 
 <Layout title = "About">
@@ -7,6 +15,20 @@ import Layout from '../layouts/Layout.astro';
         <h2>About Me</h2>
         <p>芝浦工業大学デジクリ 22nd副部長</p>
         <p>主にDTM、たまにMOVIEとPGをやってたりやってなかったりします。</p>
+    </section>
+
+    <section id="skills">
+        <h2>Skills</h2>
+        <div class="skill-groups">
+            {skillGroups.map(({ category, skills }) => (
+                <div class="skill-group">
+                    <h3>{category}</h3>
+                    <ul class="skill-list">
+                        {skills.map((skill) => <li>{skill}</li>)}
+                    </ul>
+                </div>
+            ))}
+        </div>
     </section>
 </Layout>
 

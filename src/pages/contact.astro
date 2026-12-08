@@ -1,11 +1,31 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const socialLinks = [
+    { name: "Twitter", username: "@butsurimechamuz", url: "https://x.com/butsurimechamuz" },
+    { name: "GitHub", username: "meka555", url: "https://github.com/meka555" },
+];
 ---
 
 <Layout title = "Contact">
 	<section>
         <h2>Contact</h2>
         <p>何かありましたら、以下のメールアドレスよりお気軽にご連絡ください。</p>
-        <p><a href="mailto:contact@meka555.link">contact@meka555.link</a></p>
+        <div class="contact-email">
+            <span class="contact-card-label">メールアドレス</span>
+            <a href="mailto:contact@meka555.link">contact@meka555.link</a>
+        </div>
+        <div class="contact-socials">
+            {socialLinks.map(({ name, username, url }) => (
+                <div class="contact-social">
+                    <span class="contact-card-label">{name}</span>
+                    {username && url ? (
+                        <a href={url} target="_blank" rel="noopener noreferrer">{username}</a>
+                    ) : (
+                        <span class="contact-social-placeholder">ユーザー名とリンクを設定</span>
+                    )}
+                </div>
+            ))}
+        </div>
     </section>
 </Layout>
