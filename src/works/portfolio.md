@@ -1,6 +1,6 @@
 ---
 title: "ポートフォリオサイト"
-description: "HTML/CSS/JavaScriptでこのポートフォリオサイトを作成しました。"
+description: "HTML/CSS/JavaScriptでポートフォリオサイトを作成しました。"
 image: "/images/portofolio.png"
 year: "2026"
 date: "2026-11"
