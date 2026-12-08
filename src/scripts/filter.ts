@@ -1,3 +1,5 @@
+import { getWorkSortKey } from "./workSort";
+
 const yearSelect = document.getElementById("filter-year") as HTMLSelectElement | null;
 const genreSelect = document.getElementById("filter-genre") as HTMLSelectElement | null;
 const sortSelect = document.getElementById("sort-order") as HTMLSelectElement | null;
@@ -10,11 +12,11 @@ function sortWorks() {
 
   const mode = sortSelect.value; // "desc"（新しい順） | "asc"（古い順）
   const sorted = [...workItems].sort((a, b) => {
-    const dateA = a.dataset.date ?? "0000-00";
-    const dateB = b.dataset.date ?? "0000-00";
+    const dateA = getWorkSortKey(a.dataset.date, a.dataset.year);
+    const dateB = getWorkSortKey(b.dataset.date, b.dataset.year);
     return mode === "desc"
-      ? dateB.localeCompare(dateA)
-      : dateA.localeCompare(dateB);
+      ? dateB - dateA
+      : dateA - dateB;
   });
 
   sorted.forEach((item) => {

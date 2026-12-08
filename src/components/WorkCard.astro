@@ -25,7 +25,9 @@ const genreLabels: Record<string, string> = {
   illust: "イラスト",
 };
 
-const displayGenre = genre ? (genreLabels[genre] ?? genre) : "";
+const displayGenre = genre
+  ? genre.trim().split(/\s+/).map((value) => genreLabels[value] ?? value).join(", ")
+  : "";
 const metaText = [year, displayGenre].filter(Boolean).join(" / ");
 ---
 

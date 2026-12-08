@@ -2,13 +2,11 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import WorkCard from '../components/WorkCard.astro';
+import { getWorkSortKey } from '../scripts/workSort';
 const works = await getCollection("works");
 
-const getSortDate = (work: (typeof works)[number]) =>
-  work.data.date ?? (work.data.year ? `${work.data.year}-00` : "0000-00");
-
 const sortedWorks = [...works].sort((a, b) =>
-  getSortDate(b).localeCompare(getSortDate(a))
+  getWorkSortKey(b.data.date, b.data.year) - getWorkSortKey(a.data.date, a.data.year)
 );
 ---
 
@@ -47,7 +45,7 @@ const sortedWorks = [...works].sort((a, b) =>
     </div>
     
     <div class="works-grid">
-        {works.map((work) => (
+        {sortedWorks.map((work) => (
         <WorkCard
             title={work.data.title}
             description={work.data.description}

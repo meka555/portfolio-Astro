@@ -126,7 +126,6 @@ footer {
 /* --- YouTubeボタンのスタイル --- */
 .youtube-btn {
     display: inline-block;
-    margin-top: 12px;
     padding: 8px 16px;
     background-color: #ff0000;
     color: #fff;
@@ -166,7 +165,6 @@ footer {
 }
 .twitter-btn {
     display: inline-block;
-    margin-top: 12px;
     padding: 8px 16px;
     background-color: #00acee;
     color: #fff;
@@ -183,7 +181,6 @@ footer {
 
 .GitHub-btn {
     display: inline-block;
-    margin-top: 12px;
     padding: 8px 16px;
     background-color: #202020;
     color: #fff;
@@ -280,5 +277,9 @@ footer {
 }
 
 .work-links{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
+    margin-top: 12px;
 }
