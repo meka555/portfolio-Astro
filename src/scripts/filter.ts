@@ -6,6 +6,15 @@ const sortSelect = document.getElementById("sort-order") as HTMLSelectElement | 
 const worksContainer = document.querySelector<HTMLElement>(".works-grid, .works-list");
 const workItems = Array.from(document.querySelectorAll<HTMLElement>(".work-item"));
 const noWorksMessage = document.getElementById("no-works-message") as HTMLElement | null;
+const requestedGenre = new URLSearchParams(window.location.search).get("genre");
+
+if (
+  genreSelect &&
+  requestedGenre &&
+  Array.from(genreSelect.options).some((option) => option.value === requestedGenre)
+) {
+  genreSelect.value = requestedGenre;
+}
 
 function sortWorks() {
   if (!worksContainer || !sortSelect) return;
@@ -62,3 +71,5 @@ function updateWorks() {
 yearSelect?.addEventListener("change", updateWorks);
 genreSelect?.addEventListener("change", updateWorks);
 sortSelect?.addEventListener("change", updateWorks);
+
+updateWorks();

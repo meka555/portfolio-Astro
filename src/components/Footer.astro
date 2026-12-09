@@ -1,3 +1,13 @@
+---
+import { translations, type Locale } from "../i18n";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+---
+
 <footer>
-  <p>&copy; 2026 Meka's Portfolio. All rights reserved.</p>
+  <p>{translations[lang].footer}</p>
 </footer>

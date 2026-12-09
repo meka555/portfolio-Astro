@@ -78,7 +78,7 @@ titleButtons.forEach((btn) => {
 
     if (modalTools) {
       if (tools) {
-        modalTools.textContent = `使用ソフト・ツール：${tools}`;
+        modalTools.textContent = `${modalTools.dataset.label ?? ""}${tools}`;
         modalTools.style.display = "";
       } else {
         modalTools.textContent = "";

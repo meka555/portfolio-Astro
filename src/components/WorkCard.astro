@@ -1,5 +1,8 @@
 ---
+import { translations, type Locale } from "../i18n";
+
 interface Props {
+  lang: Locale;
   title: string;
   description: string;
   image?: string;
@@ -12,21 +15,12 @@ interface Props {
   tools?: string;
 }
 
-const { title, description, image, youtube_url, twitter_url, GitHub_url, year, date, genre, tools } = Astro.props;
-
+const { lang, title, description, image, youtube_url, twitter_url, GitHub_url, year, date, genre, tools } = Astro.props;
+const t = translations[lang].works;
 const sortDate = date ?? (year ? `${year}-00` : "0000-00");
 
-
-
-const genreLabels: Record<string, string> = {
-  music: "楽曲",
-  movie: "映像",
-  programming: "PG",
-  illust: "イラスト",
-};
-
 const displayGenre = genre
-  ? genre.trim().split(/\s+/).map((value) => genreLabels[value] ?? value).join(", ")
+  ? genre.trim().split(/\s+/).map((value) => t.genres[value as keyof typeof t.genres] ?? value).join(", ")
   : "";
 const metaText = [year, displayGenre].filter(Boolean).join(" / ");
 ---
@@ -36,7 +30,7 @@ const metaText = [year, displayGenre].filter(Boolean).join(" / ");
   <div class="work-info">
     {metaText && <span class="work-meta">{metaText}</span>}
     <h3>
-        <button
+      <button
         type="button"
         class="work-card-title-btn"
         data-title={title}
@@ -47,32 +41,30 @@ const metaText = [year, displayGenre].filter(Boolean).join(" / ");
         data-youtube-url={youtube_url ?? ""}
         data-twitter-url={twitter_url ?? ""}
         data-github-url={GitHub_url ?? ""}
-        >
-           {title}
-        </button>
+      >
+        {title}
+      </button>
     </h3>
     <p>{description}</p>
 
     {(youtube_url || twitter_url || GitHub_url) && (
-        <div class="work-links">
-            {youtube_url && (
-                <a href={youtube_url} target="_blank" rel="noopener noreferrer" class="link-btn youtube-btn">
-                    ▶ YouTubeで見る
-                </a>
-            )}
-
-            {twitter_url && (
-                <a href={twitter_url} target="_blank" rel="noopener noreferrer" class="link-btn twitter-btn">
-                    ▶ Twitterで見る
-                </a>
-            )}
-
-            {GitHub_url && (
-                <a href={GitHub_url} target="_blank" rel="noopener noreferrer" class="link-btn GitHub-btn">
-                    ▶ GitHubで見る
-                </a>
-            )}
-        </div>
+      <div class="work-links">
+        {youtube_url && (
+          <a href={youtube_url} target="_blank" rel="noopener noreferrer" class="link-btn youtube-btn">
+            {t.youtube}
+          </a>
+        )}
+        {twitter_url && (
+          <a href={twitter_url} target="_blank" rel="noopener noreferrer" class="link-btn twitter-btn">
+            {t.twitter}
+          </a>
+        )}
+        {GitHub_url && (
+          <a href={GitHub_url} target="_blank" rel="noopener noreferrer" class="link-btn GitHub-btn">
+            {t.github}
+          </a>
+        )}
+      </div>
     )}
   </div>
 </article>

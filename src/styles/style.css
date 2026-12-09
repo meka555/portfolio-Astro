@@ -1,19 +1,54 @@
+:root {
+    color-scheme: light;
+    --page-bg: #fafafa;
+    --surface: #fff;
+    --text: #333;
+    --muted-text: #666;
+    --subtle-text: #888;
+    --border: #eaeaea;
+    --border-strong: #e0e0e0;
+    --input-border: #ccc;
+    --soft-surface: #eee;
+    --accent: #007bff;
+    --shadow: rgba(0, 0, 0, 0.05);
+    --modal-close-bg: #f0f0f0;
+    --modal-close-hover: #e0e0e0;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #121416;
+    --surface: #1d2125;
+    --text: #e7e9eb;
+    --muted-text: #c0c5ca;
+    --subtle-text: #9ba3aa;
+    --border: #353b41;
+    --border-strong: #4b535b;
+    --input-border: #505860;
+    --soft-surface: #2b3036;
+    --accent: #78b3ff;
+    --shadow: rgba(0, 0, 0, 0.22);
+    --modal-close-bg: #343a40;
+    --modal-close-hover: #41484f;
+}
+
 /* サイト全体の基本設定 */
 body {
     font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
     line-height: 1.6;
-    color: #333;
+    color: var(--text);
     margin: 0;
     padding: 0;
-    background-color: #fafafa;
+    background-color: var(--page-bg);
 }
 
 /* ヘッダーの装飾 */
 header {
-    background-color: #fff;
+    position: relative;
+    background-color: var(--surface);
     padding: 20px 0;
     text-align: center;
-    border-bottom: 1px solid #eaeaea;
+    border-bottom: 1px solid var(--border);
 }
 
 header h1 {
@@ -33,12 +68,71 @@ nav ul {
 
 nav a {
     text-decoration: none;
-    color: #666;
+    color: var(--muted-text);
     font-weight: bold;
 }
 
 nav a:hover {
-    color: #007BFF;
+    color: var(--accent);
+}
+
+.header-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.theme-toggle {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.language-switcher {
+    display: flex;
+    gap: 4px;
+}
+
+.language-switcher a {
+    padding: 3px 7px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    color: var(--muted-text);
+    font-size: 12px;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.language-switcher a:hover,
+.language-switcher a.active {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.language-switcher a.active {
+    background-color: var(--soft-surface);
+}
+
+.theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 /* メインコンテンツの幅と中央寄せ */
@@ -54,7 +148,7 @@ section {
 }
 
 h2 {
-    border-bottom: 2px solid #333;
+    border-bottom: 2px solid var(--text);
     padding-bottom: 5px;
     margin-bottom: 20px;
 }
@@ -63,6 +157,7 @@ h2 {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+    width: 100%;
     margin-top: 24px;
 }
 
@@ -70,24 +165,26 @@ h2 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
     min-height: 44px;
     padding: 0 18px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--border-strong);
     border-radius: 6px;
-    background-color: #fff;
-    color: #333;
+    background-color: var(--surface);
+    color: var(--text);
     font-weight: bold;
     text-decoration: none;
     transition: color 0.2s, border-color 0.2s;
 }
 
 .home-action:hover {
-    border-color: #007BFF;
-    color: #007BFF;
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 .home-action:focus-visible {
-    outline: 2px solid #007BFF;
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 
@@ -98,11 +195,20 @@ h2 {
 }
 
 .skill-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
     padding: 20px;
-    background-color: #fff;
-    border: 1px solid #eaeaea;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 4px var(--shadow);
+}
+
+.skill-group-content {
+    flex: 1;
+    min-width: 0;
 }
 
 .skill-group h3 {
@@ -116,6 +222,37 @@ h2 {
     margin: 0;
 }
 
+.skill-list li {
+    padding: 4px 0;
+}
+
+.skill-work-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.skill-work-button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.skill-work-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
 .contact-cards {
     display: grid;
     grid-template-columns: 1fr;
@@ -127,21 +264,21 @@ h2 {
     flex-direction: column;
     min-width: 0;
     padding: 20px;
-    background-color: #fff;
-    border: 1px solid #eaeaea;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 4px var(--shadow);
 }
 
 .contact-card-label {
     margin: 0 0 16px;
-    color: #333;
+    color: var(--text);
     font-size: 16px;
 }
 
 .contact-card a {
     width: fit-content;
-    color: #333;
+    color: var(--text);
     font-size: 18px;
     text-decoration: none;
     overflow-wrap: anywhere;
@@ -149,23 +286,23 @@ h2 {
 }
 
 .contact-card a:hover {
-    color: #007BFF;
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
 .contact-social-placeholder {
-    color: #888;
+    color: var(--subtle-text);
     font-size: 18px;
 }
 
 /* 実績（Works）のカード風デザイン */
 .work-item {
-    background-color: #fff;
+    background-color: var(--surface);
     padding: 20px;
     margin-bottom: 20px;
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 4px var(--shadow);
     display: flex;          /* 画像とテキストを横並びにする */
     align-items: center;    /* 上下中央揃えにする（上揃えにしたい場合は flex-start） */
     gap: 20px;              /* 画像とテキストの間の隙間 */
@@ -180,9 +317,9 @@ footer {
     text-align: center;
     padding: 20px;
     font-size: 14px;
-    color: #888;
-    background-color: #fff;
-    border-top: 1px solid #eaeaea;
+    color: var(--subtle-text);
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
 }
 
 /* --- 絞り込み機能のスタイル --- */
@@ -196,16 +333,17 @@ footer {
 .filter-controls select {
     padding: 6px 12px;
     font-size: 14px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--input-border);
     border-radius: 4px;
-    background-color: #fff;
+    background-color: var(--surface);
+    color: var(--text);
 }
 
 .work-meta {
     display: inline-block;
     font-size: 12px;
-    color: #666;
-    background-color: #eee;
+    color: var(--muted-text);
+    background-color: var(--soft-surface);
     padding: 2px 8px;
     border-radius: 4px;
     margin-bottom: 8px;
@@ -254,10 +392,27 @@ footer {
 }
 
 /* スマホなど画面が狭いときは自動で縦並びに戻す */
+@media (max-width: 760px) {
+    header {
+        padding-top: 128px;
+    }
+    .header-controls {
+        top: 12px;
+        right: 12px;
+    }
+}
+
 @media (max-width: 600px) {
     .work-item {
         flex-direction: column;
         align-items: flex-start;
+    }
+    .skill-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .skill-work-button {
+        align-self: flex-end;
     }
     .work-thumb {
         width: 100%;
@@ -325,6 +480,8 @@ footer {
   border: none;
   border-radius: 12px;
   padding: 0;
+  background-color: var(--surface);
+  color: var(--text);
   max-width: 600px;
   width: calc(100% - 32px);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
@@ -347,14 +504,15 @@ footer {
   height: 36px;
   border: none;
   border-radius: 50%;
-  background: #f0f0f0;
+  background: var(--modal-close-bg);
+  color: var(--text);
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
 }
 
 .work-modal-close:hover {
-  background: #e0e0e0;
+  background: var(--modal-close-hover);
 }
 
 .work-modal-image {

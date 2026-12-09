@@ -1,0 +1,49 @@
+---
+import { localizedPath, translations, type Locale } from "../i18n";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang].home;
+const skillNames = t.skillNames;
+
+const skillGroups = [
+  { category: "system", genre: "programming", skills: ["VS Code"] },
+  { category: "music", genre: "music", skills: ["FL Studio", "MuseScore", "Voisona"] },
+  { category: "video", genre: "movie", skills: ["AviUtl2", "Lyrica"] },
+  { category: "illustration", genre: "illust", skills: [skillNames.ibisPaint] },
+  { category: "other", genre: "all", skills: [lang === "ja" ? "ピアノ" : "Piano", skillNames.driving, skillNames.english] },
+] as const;
+---
+
+<section id="about">
+  <h2>{t.title}</h2>
+  <p>{t.role}</p>
+  <p>{t.introduction}</p>
+  <div class="home-actions">
+    <a class="home-action" href={localizedPath(lang, "/works")}>{t.worksButton}</a>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>{t.skillsTitle}</h2>
+  <div class="skill-groups">
+    {skillGroups.map(({ category, genre, skills }) => (
+      <article class="skill-group">
+        <div class="skill-group-content">
+          <h3>{t.skillGroups[category]}</h3>
+          <ul class="skill-list">
+            {skills.map((skill) => <li>{skill}</li>)}
+          </ul>
+        </div>
+        {genre !== "all" && (
+          <a class="skill-work-button" href={localizedPath(lang, `/works?genre=${genre}`)}>
+            {t.genreButton}
+          </a>
+        )}
+      </article>
+    ))}
+  </div>
+</section>

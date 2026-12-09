@@ -1,34 +1,11 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import HomeContent from "../components/HomeContent.astro";
+import Layout from "../layouts/Layout.astro";
+import { translations } from "../i18n";
 
-const skillGroups = [
-    { category: "システム", skills: ["VS Code"] },
-    { category: "楽曲", skills: ["FL Studio", "MuseScore", "Voisona"] },
-    { category: "映像", skills: ["AviUtl2", "Lyrica"] },
-    { category: "イラスト", skills: ["アイビスペイント"] },
-    { category: "その他", skills: ["ピアノ", "運転", "英語"] },
-];
+const lang = "ja";
 ---
 
-<Layout title = "About">
-	<section id="about">
-        <h2>About Me</h2>
-        <p>芝浦工業大学デジクリ 22nd副部長</p>
-        <p>主にDTM、たまにMOVIEとPGをやってたりやってなかったりします。</p>
-    </section>
-
-    <section id="skills">
-        <h2>Skills</h2>
-        <div class="skill-groups">
-            {skillGroups.map(({ category, skills }) => (
-                <article class="skill-group">
-                    <h3>{category}</h3>
-                    <ul class="skill-list">
-                        {skills.map((skill) => <li>{skill}</li>)}
-                    </ul>
-                </article>
-            ))}
-        </div>
-    </section>
+<Layout title={translations[lang].siteName} lang={lang}>
+  <HomeContent lang={lang} />
 </Layout>
-

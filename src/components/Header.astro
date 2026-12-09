@@ -1,11 +1,73 @@
+---
+import { localizedPath, translations, type Locale } from "../i18n";
+
+interface Props {
+  lang: Locale;
+  languagePaths: Record<Locale, string>;
+}
+
+const { lang, languagePaths } = Astro.props;
+const t = translations[lang];
+const languages: Array<{ locale: Locale; label: string }> = [
+  { locale: "ja", label: "日本語" },
+  { locale: "en", label: "English" },
+  { locale: "zh", label: "简体中文" },
+];
+---
+
 <header>
-  <h1>Meka's Portfolio</h1>
+  <h1>{t.siteName}</h1>
   <nav>
     <ul>
-        <li><a href="/">About</a></li>
-        <li><a href="/works">Works</a></li>
-        <li><a href="/contact">Contact</a></li>
-        <li><a href="https://blog.meka555.link/" target="_blank" rel="noopener noreferrer">Blog</a></li>
+        <li><a href={localizedPath(lang, "/")}>{t.nav.about}</a></li>
+        <li><a href={localizedPath(lang, "/works")}>{t.nav.works}</a></li>
+        <li><a href={localizedPath(lang, "/contact")}>{t.nav.contact}</a></li>
+        <li><a href="https://blog.meka555.link/" target="_blank" rel="noopener noreferrer">{t.nav.blog}</a></li>
     </ul>
   </nav>
+  <div class="header-controls">
+    <button
+      id="theme-toggle"
+      class="theme-toggle"
+      type="button"
+      data-switch-to-dark={t.theme.switchToDark}
+      data-switch-to-light={t.theme.switchToLight}
+    >
+      {t.theme.switchToDark}
+    </button>
+    <nav class="language-switcher" aria-label={t.languageSwitcher}>
+      {languages.map(({ locale, label }) => (
+        <a
+          href={languagePaths[locale]}
+          lang={locale === "zh" ? "zh-CN" : locale}
+          aria-current={lang === locale ? "page" : undefined}
+          class:list={{ active: lang === locale }}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  </div>
 </header>
+
+<script>
+  const themeToggle = document.querySelector<HTMLButtonElement>("#theme-toggle");
+
+  function updateThemeToggle() {
+    if (!themeToggle) return;
+
+    const isDark = document.documentElement.dataset.theme === "dark";
+    themeToggle.textContent = isDark
+      ? themeToggle.dataset.switchToLight ?? ""
+      : themeToggle.dataset.switchToDark ?? "";
+  }
+
+  themeToggle?.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    localStorage.setItem("portfolio-theme", nextTheme);
+    updateThemeToggle();
+  });
+
+  updateThemeToggle();
+</script>

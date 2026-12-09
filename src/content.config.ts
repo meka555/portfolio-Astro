@@ -6,6 +6,9 @@ const works = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    // Keep optional translations beside each work; missing translations fall back to the Japanese description.
+    description_en: z.string().optional(),
+    description_zh: z.string().optional(),
     image: z.string().optional(),
     youtube_url: z.string().optional(),
     twitter_url: z.string().optional(),

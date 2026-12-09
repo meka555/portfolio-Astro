@@ -1,0 +1,15 @@
+---
+import ContactContent from "../../components/ContactContent.astro";
+import Layout from "../../layouts/Layout.astro";
+import { translations, type Locale } from "../../i18n";
+
+export function getStaticPaths() {
+  return ["en", "zh"].map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+---
+
+<Layout title={`${translations[lang].contact.title} | ${translations[lang].siteName}`} lang={lang}>
+  <ContactContent lang={lang} />
+</Layout>

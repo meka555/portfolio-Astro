@@ -2,30 +2,48 @@
 import "../styles/style.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { localizedPath, translations, type Locale } from "../i18n";
 
 interface Props {
   title: string;
+  lang?: Locale;
 }
 
-const { title } = Astro.props;
+const { title, lang = "ja" } = Astro.props;
+const pagePath = Astro.url.pathname
+	.replace(/^\/(?:en|zh)(?=\/|$)/, "")
+	.replace(/\/+$/, "") || "/";
+const languagePaths: Record<Locale, string> = {
+	ja: pagePath,
+	en: localizedPath("en", pagePath),
+	zh: localizedPath("zh", pagePath),
+};
 ---
 
 <!doctype html>
-<html lang="ja">
+<html lang={lang === "zh" ? "zh-CN" : lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Meka's Portfolio</title>
+		<title>{title}</title>
+		<script is:inline>
+			const savedTheme = localStorage.getItem("portfolio-theme");
+			const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+				? "dark"
+				: "light";
+			document.documentElement.dataset.theme =
+				savedTheme === "light" || savedTheme === "dark" ? savedTheme : preferredTheme;
+		</script>
 	</head>
 
 	<body>
-		<Header />
+		<Header lang={lang} languagePaths={languagePaths} />
 
 		<main>
 			<slot />
 		</main>
 
-		<Footer />
+		<Footer lang={lang} />
 	</body>
 </html>
 

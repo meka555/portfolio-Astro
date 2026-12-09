@@ -1,0 +1,108 @@
+---
+import { getCollection } from "astro:content";
+import WorkCard from "./WorkCard.astro";
+import { getWorkSortKey } from "../scripts/workSort";
+import { translations, type Locale } from "../i18n";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang].works;
+const works = await getCollection("works");
+const sortedWorks = [...works].sort((a, b) =>
+  getWorkSortKey(b.data.date, b.data.year) - getWorkSortKey(a.data.date, a.data.year)
+);
+---
+
+<h2>{t.heading}</h2>
+
+<div class="filter-controls">
+  <label>
+    {t.year}
+    <select id="filter-year">
+      <option value="all">{t.all}</option>
+      <option value="2026">{t.year2026}</option>
+      <option value="2025">{t.year2025}</option>
+    </select>
+  </label>
+
+  <label>
+    {t.genre}
+    <select id="filter-genre">
+      <option value="all">{t.genres.all}</option>
+      <option value="music">{t.genres.music}</option>
+      <option value="movie">{t.genres.movie}</option>
+      <option value="programming">{t.genres.programming}</option>
+      <option value="illust">{t.genres.illust}</option>
+    </select>
+  </label>
+
+  <label>
+    {t.order}
+    <select id="sort-order">
+      <option value="desc">{t.newest}</option>
+      <option value="asc">{t.oldest}</option>
+    </select>
+  </label>
+</div>
+
+<div class="works-grid">
+  {sortedWorks.map((work) => {
+    const description = lang === "en"
+      ? work.data.description_en ?? work.data.description
+      : lang === "zh"
+        ? work.data.description_zh ?? work.data.description
+        : work.data.description;
+
+    return (
+      <WorkCard
+        lang={lang}
+        title={work.data.title}
+        description={description}
+        image={work.data.image}
+        youtube_url={work.data.youtube_url}
+        twitter_url={work.data.twitter_url}
+        GitHub_url={work.data.GitHub_url}
+        year={work.data.year}
+        date={work.data.date}
+        genre={work.data.genre}
+        tools={work.data.tools}
+      />
+    );
+  })}
+</div>
+
+<p id="no-works-message" class="no-works-message hidden">
+  {t.noResults}
+</p>
+
+<dialog id="work-modal" class="work-modal">
+  <div class="work-modal-content">
+    <button type="button" id="work-modal-close" class="work-modal-close" aria-label={t.close}>
+      ×
+    </button>
+    <img id="modal-image" src="" alt="" class="work-modal-image" />
+    <div class="work-modal-body">
+      <span id="modal-meta" class="work-meta"></span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-description"></p>
+      <p id="modal-tools" class="work-modal-tools" data-label={t.toolsLabel}></p>
+      <div id="modal-links" class="work-links">
+        <a id="modal-youtube" href="" target="_blank" rel="noopener noreferrer" class="link-btn youtube-btn">
+          {t.youtube}
+        </a>
+        <a id="modal-twitter" href="" target="_blank" rel="noopener noreferrer" class="link-btn twitter-btn">
+          {t.twitter}
+        </a>
+        <a id="modal-github" href="" target="_blank" rel="noopener noreferrer" class="link-btn GitHub-btn">
+          {t.github}
+        </a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="../scripts/filter.ts"></script>
+<script src="../scripts/workModal.ts"></script>
