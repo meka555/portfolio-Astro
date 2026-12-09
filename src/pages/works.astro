@@ -1,11 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import WorksContent from "../components/WorksContent.astro";
-import { translations } from "../i18n";
+import { pageTitles } from "../i18n";
 
 const lang = "ja";
 ---
 
-<Layout title={translations[lang].works.title} lang={lang}>
+<Layout title={pageTitles.works} lang={lang}>
   <WorksContent lang={lang} />
 </Layout>

@@ -1,11 +1,11 @@
 ---
 import HomeContent from "../components/HomeContent.astro";
 import Layout from "../layouts/Layout.astro";
-import { translations } from "../i18n";
+import { pageTitles } from "../i18n";
 
 const lang = "ja";
 ---
 
-<Layout title={translations[lang].siteName} lang={lang}>
+<Layout title={pageTitles.home} lang={lang}>
   <HomeContent lang={lang} />
 </Layout>

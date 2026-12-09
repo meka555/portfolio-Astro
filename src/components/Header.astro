@@ -16,7 +16,46 @@ const languages: Array<{ locale: Locale; label: string }> = [
 ---
 
 <header>
-  <h1>{t.siteName}</h1>
+  <div class="header-title-row">
+    <h1>{t.siteName}</h1>
+    <div class="header-settings">
+      <button
+        id="header-settings-toggle"
+        class="header-settings-toggle"
+        type="button"
+        aria-label={t.settings}
+        aria-controls="header-controls"
+        aria-expanded="false"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="currentColor" d="M19.14 12.94a7.5 7.5 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.3 7.3 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.58.23-1.13.55-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.65 8.82a.5.5 0 0 0 .12.64L4.8 11.06a7.5 7.5 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.39 1.05.71 1.63.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54c.58-.23 1.13-.55 1.63-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7" />
+        </svg>
+      </button>
+      <div class="header-controls" id="header-controls">
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          data-switch-to-dark={t.theme.switchToDark}
+          data-switch-to-light={t.theme.switchToLight}
+        >
+          {t.theme.switchToDark}
+        </button>
+        <nav class="language-switcher" aria-label={t.languageSwitcher}>
+          {languages.map(({ locale, label }) => (
+            <a
+              href={languagePaths[locale]}
+              lang={locale === "zh" ? "zh-CN" : locale}
+              aria-current={lang === locale ? "page" : undefined}
+              class:list={{ active: lang === locale }}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  </div>
   <nav>
     <ul>
         <li><a href={localizedPath(lang, "/")}>{t.nav.about}</a></li>
@@ -25,49 +64,34 @@ const languages: Array<{ locale: Locale; label: string }> = [
         <li><a href="https://blog.meka555.link/" target="_blank" rel="noopener noreferrer">{t.nav.blog}</a></li>
     </ul>
   </nav>
-  <div class="header-controls">
-    <button
-      id="theme-toggle"
-      class="theme-toggle"
-      type="button"
-      data-switch-to-dark={t.theme.switchToDark}
-      data-switch-to-light={t.theme.switchToLight}
-    >
-      {t.theme.switchToDark}
-    </button>
-    <nav class="language-switcher" aria-label={t.languageSwitcher}>
-      {languages.map(({ locale, label }) => (
-        <a
-          href={languagePaths[locale]}
-          lang={locale === "zh" ? "zh-CN" : locale}
-          aria-current={lang === locale ? "page" : undefined}
-          class:list={{ active: lang === locale }}
-        >
-          {label}
-        </a>
-      ))}
-    </nav>
-  </div>
 </header>
 
-<script>
-  const themeToggle = document.querySelector<HTMLButtonElement>("#theme-toggle");
+<script is:inline>
+  (() => {
+    const settingsToggle = document.getElementById("header-settings-toggle");
+    const headerControls = document.getElementById("header-controls");
+    settingsToggle?.addEventListener("click", () => {
+      const isExpanded = settingsToggle.getAttribute("aria-expanded") === "true";
+      settingsToggle.setAttribute("aria-expanded", String(!isExpanded));
+      headerControls?.classList.toggle("is-open", !isExpanded);
+    });
 
-  function updateThemeToggle() {
-    if (!themeToggle) return;
+    const themeToggle = document.getElementById("theme-toggle");
+    if (!(themeToggle instanceof HTMLButtonElement)) return;
 
-    const isDark = document.documentElement.dataset.theme === "dark";
-    themeToggle.textContent = isDark
-      ? themeToggle.dataset.switchToLight ?? ""
-      : themeToggle.dataset.switchToDark ?? "";
-  }
+    const updateThemeToggle = () => {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      themeToggle.textContent = isDark
+        ? themeToggle.dataset.switchToLight ?? ""
+        : themeToggle.dataset.switchToDark ?? "";
+    };
 
-  themeToggle?.addEventListener("click", () => {
-    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = nextTheme;
-    localStorage.setItem("portfolio-theme", nextTheme);
     updateThemeToggle();
-  });
-
-  updateThemeToggle();
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = nextTheme;
+      localStorage.setItem("portfolio-theme", nextTheme);
+      updateThemeToggle();
+    });
+  })();
 </script>

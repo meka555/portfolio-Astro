@@ -37,34 +37,37 @@ npm run preview
 ## ディレクトリ構成
 
 ```text
-src/
-├─ pages/
-│  ├─ index.astro
-│  ├─ works.astro
-│  ├─ contact.astro
-│  └─ [lang]/
-│     ├─ index.astro
-│     ├─ works.astro
-│     └─ contact.astro
-├─ components/
-│  ├─ Header.astro
-│  ├─ Footer.astro
-│  ├─ HomeContent.astro
-│  ├─ WorksContent.astro
-│  ├─ ContactContent.astro
-│  └─ WorkCard.astro
-├─ layouts/
-│  └─ Layout.astro
-├─ works/
-│  └─ *.md
+.
 ├─ scripts/
-│  ├─ filter.ts
-│  ├─ workModal.ts
-│  └─ workSort.ts
-├─ styles/
-│  └─ style.css
-├─ content.config.ts
-└─ i18n.ts
+│  └─ new-work.mjs
+└─ src/
+   ├─ pages/
+   │  ├─ index.astro
+   │  ├─ works.astro
+   │  ├─ contact.astro
+   │  └─ [lang]/
+   │     ├─ index.astro
+   │     ├─ works.astro
+   │     └─ contact.astro
+   ├─ components/
+   │  ├─ Header.astro
+   │  ├─ Footer.astro
+   │  ├─ HomeContent.astro
+   │  ├─ WorksContent.astro
+   │  ├─ ContactContent.astro
+   │  └─ WorkCard.astro
+   ├─ layouts/
+   │  └─ Layout.astro
+   ├─ works/
+   │  └─ *.md
+   ├─ scripts/
+   │  ├─ filter.ts
+   │  ├─ workModal.ts
+   │  └─ workSort.ts
+   ├─ styles/
+   │  └─ style.css
+   ├─ content.config.ts
+   └─ i18n.ts
 ```
 
 ### ファイルの役割
@@ -76,6 +79,7 @@ src/
 - `src/works/`: 作品ごとのMarkdownデータを保存します。
 - `src/content.config.ts`: 作品データの項目と型を定義します。
 - `src/scripts/`: 作品の絞り込み、並べ替え、詳細モーダルのブラウザー処理です。
+- `scripts/new-work.mjs`: 対話形式で作品Markdownを作成する補助スクリプトです。
 - `src/styles/style.css`: サイト全体のスタイル、レスポンシブ表示、ライト／ダークテーマを定義します。
 
 ## 作品の追加と翻訳
@@ -98,6 +102,12 @@ youtube_url: "https://example.com"
 ```
 
 利用可能なジャンルは `music`（楽曲）、`movie`（映像）、`programming`（PG）、`illust`（イラスト）です。作品画像は `public/images/` に配置し、`image` には `/images/ファイル名` の形式で指定します。
+
+作品データは次のコマンドでも対話形式で追加できます。画面の案内に従ってタイトル、説明、翻訳、ジャンルなどを入力すると `src/works/` にMarkdownファイルが作成されます。ジャンルは番号で指定でき、複数選択も可能です。
+
+```sh
+node scripts/new-work.mjs
+```
 
 ## スキルの編集
 

@@ -3,6 +3,7 @@ export type Locale = "ja" | "en" | "zh";
 interface Messages {
   siteName: string;
   languageSwitcher: string;
+  settings: string;
   nav: {
     about: string;
     works: string;
@@ -44,7 +45,6 @@ interface Messages {
     };
   };
   works: {
-    title: string;
     heading: string;
     year: string;
     all: string;
@@ -75,6 +75,7 @@ export const translations: Record<Locale, Messages> = {
   ja: {
     siteName: "Meka's Portfolio",
     languageSwitcher: "言語切り替え",
+    settings: "設定",
     nav: { about: "About", works: "Works", contact: "Contact", blog: "Blog" },
     theme: { switchToDark: "ダークモードに切替", switchToLight: "ライトモードに切替" },
     home: {
@@ -91,7 +92,7 @@ export const translations: Record<Locale, Messages> = {
         other: "その他",
       },
       skillNames: { ibisPaint: "アイビスペイント", driving: "運転", english: "英語" },
-      genreButton: "ジャンル別に見る",
+      genreButton: "使用作品見る",
     },
     contact: {
       title: "Contact",
@@ -100,7 +101,6 @@ export const translations: Record<Locale, Messages> = {
       socials: { twitter: "Twitter", github: "GitHub", club: "デジクリ(所属サークル)" },
     },
     works: {
-      title: "Works | Meka's Portfolio",
       heading: "Works",
       year: "年代：",
       all: "すべて",
@@ -123,6 +123,7 @@ export const translations: Record<Locale, Messages> = {
   en: {
     siteName: "Meka's Portfolio",
     languageSwitcher: "Language",
+    settings: "Settings",
     nav: { about: "About", works: "Works", contact: "Contact", blog: "Blog" },
     theme: { switchToDark: "Switch to dark mode", switchToLight: "Switch to light mode" },
     home: {
@@ -148,7 +149,6 @@ export const translations: Record<Locale, Messages> = {
       socials: { twitter: "Twitter / X", github: "GitHub", club: "Digicre (student club)" },
     },
     works: {
-      title: "Works | Meka's Portfolio",
       heading: "Works",
       year: "Year：",
       all: "All",
@@ -169,12 +169,13 @@ export const translations: Record<Locale, Messages> = {
     footer: "© 2026 Meka's Portfolio. All rights reserved.",
   },
   zh: {
-    siteName: "Meka的作品集",
+    siteName: "Meka's Portfolio",
     languageSwitcher: "语言切换",
-    nav: { about: "关于", works: "作品", contact: "联系", blog: "博客" },
+    settings: "设置",
+    nav: { about: "About", works: "Works", contact: "Contact", blog: "Blog" },
     theme: { switchToDark: "切换到深色模式", switchToLight: "切换到浅色模式" },
     home: {
-      title: "关于我",
+      title: "About Me",
       role: "芝浦工业大学 Digicre 第22届副部长",
       introduction: "主要进行音乐制作，偶尔也会尝试视频制作和编程。",
       worksButton: "查看过往作品",
@@ -190,13 +191,12 @@ export const translations: Record<Locale, Messages> = {
       genreButton: "查看此类别作品",
     },
     contact: {
-      title: "联系",
+      title: "Contact",
       introduction: "如有事宜，欢迎通过以下邮箱联系我。",
       email: "电子邮箱",
       socials: { twitter: "Twitter / X", github: "GitHub", club: "Digicre（所属社团）" },
     },
     works: {
-      title: "过往作品 | Meka的作品集",
       heading: "作品",
       year: "年份：",
       all: "全部",
@@ -217,6 +217,12 @@ export const translations: Record<Locale, Messages> = {
     footer: "© 2026 Meka的作品集。保留所有权利。",
   },
 };
+
+export const pageTitles = {
+  home: "Meka's Portfolio",
+  works: "Works | Meka's Portfolio",
+  contact: "Contact | Meka's Portfolio",
+} as const;
 
 export function localizedPath(locale: Locale, path: string): string {
   if (locale === "ja") return path;
