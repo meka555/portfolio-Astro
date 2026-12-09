@@ -1,2 +1,104 @@
 # portfolio-Astro
-素のHTML/CSS/JavaScriptで作っていたポートフォリオサイトをAstroを使って作り変えています。
+
+Astroで構築したポートフォリオサイトです。日本語・英語・簡体字中国語に対応し、作品一覧、スキル、連絡先を掲載しています。ライトモード／ダークモードの切り替えにも対応しています。
+
+## 主な機能
+
+- 日本語・英語・簡体字中国語の切り替え
+- ライトモード／ダークモードの切り替え（選択をブラウザーに保存）
+- 作品一覧の年代・ジャンルによる絞り込みと並べ替え
+- 作品の詳細表示と外部リンク
+- スマートフォンに対応したレイアウト
+
+## 使用技術
+
+- Astro
+- TypeScript
+- HTML / CSS
+
+## 開発環境
+
+- Node.js `>=22.23.4`
+
+## 開発サーバー
+
+```sh
+npm install
+npm run dev
+```
+
+## ビルドとプレビュー
+
+```sh
+npm run build
+npm run preview
+```
+
+## ディレクトリ構成
+
+```text
+src/
+├─ pages/
+│  ├─ index.astro
+│  ├─ works.astro
+│  ├─ contact.astro
+│  └─ [lang]/
+│     ├─ index.astro
+│     ├─ works.astro
+│     └─ contact.astro
+├─ components/
+│  ├─ Header.astro
+│  ├─ Footer.astro
+│  ├─ HomeContent.astro
+│  ├─ WorksContent.astro
+│  ├─ ContactContent.astro
+│  └─ WorkCard.astro
+├─ layouts/
+│  └─ Layout.astro
+├─ works/
+│  └─ *.md
+├─ scripts/
+│  ├─ filter.ts
+│  ├─ workModal.ts
+│  └─ workSort.ts
+├─ styles/
+│  └─ style.css
+├─ content.config.ts
+└─ i18n.ts
+```
+
+### ファイルの役割
+
+- `src/pages/`: ページのルート定義。ルート直下が日本語版、`[lang]/` 配下が英語（`/en/`）・簡体字中国語（`/zh/`）版です。
+- `src/components/`: ページ共通の表示要素と各ページの本文を定義します。
+- `src/layouts/Layout.astro`: 共通HTMLレイアウト、テーマ設定、ヘッダー・フッターを管理します。
+- `src/i18n.ts`: ナビゲーション、見出し、ボタンなど、ページ共通の翻訳文を管理します。
+- `src/works/`: 作品ごとのMarkdownデータを保存します。
+- `src/content.config.ts`: 作品データの項目と型を定義します。
+- `src/scripts/`: 作品の絞り込み、並べ替え、詳細モーダルのブラウザー処理です。
+- `src/styles/style.css`: サイト全体のスタイル、レスポンシブ表示、ライト／ダークテーマを定義します。
+
+## 作品の追加と翻訳
+
+`src/works/` に作品ごとのMarkdownファイルを追加します。`title` は全言語で日本語表示されます。日本語の説明文は `description`、英語は `description_en`、簡体字中国語は `description_zh` に記入してください。英語・中国語の説明文がない場合は、日本語の説明文が表示されます。
+
+```yaml
+---
+title: "作品タイトル（日本語）"
+description: "作品の説明（日本語）"
+description_en: "Work description in English."
+description_zh: "作品说明（简体中文）。"
+image: "/images/example.jpg"
+year: "2026"
+date: "2026-12"
+genre: "music"
+tools: "FL Studio"
+youtube_url: "https://example.com"
+---
+```
+
+利用可能なジャンルは `music`（楽曲）、`movie`（映像）、`programming`（PG）、`illust`（イラスト）です。作品画像は `public/images/` に配置し、`image` には `/images/ファイル名` の形式で指定します。
+
+## スキルの編集
+
+スキル一覧は `src/components/HomeContent.astro` の `skillGroups` で管理します。既存ジャンルのスキルを追加する場合は、そのジャンルの `skills` 配列を編集します。ジャンル名の翻訳は `src/i18n.ts` にあります。
