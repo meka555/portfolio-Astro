@@ -11,14 +11,14 @@ const socialLinks = [
 	<section>
         <h2>Contact</h2>
         <p>何かありましたら、以下のメールアドレスよりお気軽にご連絡ください。</p>
-        <div class="contact-email">
-            <span class="contact-card-label">メールアドレス</span>
-            <a href="mailto:contact@meka555.link">contact@meka555.link</a>
-        </div>
-        <div class="contact-socials">
+        <div class="contact-cards">
+            <div class="contact-card">
+                <h3 class="contact-card-label">メールアドレス</h3>
+                <a href="mailto:contact@meka555.link">contact@meka555.link</a>
+            </div>
             {socialLinks.map(({ name, username, url }) => (
-                <div class="contact-social">
-                    <span class="contact-card-label">{name}</span>
+                <div class="contact-card">
+                    <h3 class="contact-card-label">{name}</h3>
                     {username && url ? (
                         <a href={url} target="_blank" rel="noopener noreferrer">{username}</a>
                     ) : (

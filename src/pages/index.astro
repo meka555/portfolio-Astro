@@ -6,7 +6,7 @@ const skillGroups = [
     { category: "楽曲", skills: ["FL Studio", "MuseScore", "Voisona"] },
     { category: "映像", skills: ["AviUtl2", "Lyrica"] },
     { category: "イラスト", skills: ["アイビスペイント"] },
-    { category: "その他", skills: ["ピアノ"] },
+    { category: "その他", skills: ["ピアノ", "運転", "英語"] },
 ];
 ---
 
@@ -21,12 +21,12 @@ const skillGroups = [
         <h2>Skills</h2>
         <div class="skill-groups">
             {skillGroups.map(({ category, skills }) => (
-                <div class="skill-group">
+                <article class="skill-group">
                     <h3>{category}</h3>
                     <ul class="skill-list">
                         {skills.map((skill) => <li>{skill}</li>)}
                     </ul>
-                </div>
+                </article>
             ))}
         </div>
     </section>
