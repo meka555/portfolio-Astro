@@ -20,4 +20,14 @@ const works = defineCollection({
   }),
 });
 
-export const collections = { works };
+const blog = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/blog" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    image: z.string().optional(),
+  }),
+});
+
+export const collections = { works, blog };

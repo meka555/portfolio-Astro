@@ -68,6 +68,13 @@ interface Messages {
     github: string;
     toolsLabel: string;
   };
+  blog: {
+    heading: string;
+    order: string;
+    newest: string;
+    oldest: string;
+    backToList: string;
+  };
   footer: string;
 }
 
@@ -118,6 +125,13 @@ export const translations: Record<Locale, Messages> = {
       github: "▶ GitHubで見る",
       toolsLabel: "使用ソフト・ツール：",
     },
+    blog: {
+      heading: "Blog",
+      order: "並び順：",
+      newest: "新しい順",
+      oldest: "古い順",
+      backToList: "ブログ一覧へ戻る",
+    },
     footer: "© 2026 Meka's Portfolio. All rights reserved.",
   },
   en: {
@@ -165,6 +179,13 @@ export const translations: Record<Locale, Messages> = {
       twitter: "▶ View on X",
       github: "▶ View on GitHub",
       toolsLabel: "Tools used: ",
+    },
+    blog: {
+      heading: "Blog",
+      order: "Sort:",
+      newest: "Newest first",
+      oldest: "Oldest first",
+      backToList: "Back to blog",
     },
     footer: "© 2026 Meka's Portfolio. All rights reserved.",
   },
@@ -214,6 +235,13 @@ export const translations: Record<Locale, Messages> = {
       github: "▶ 在 GitHub 查看",
       toolsLabel: "使用的软件/工具：",
     },
+    blog: {
+      heading: "博客",
+      order: "排序：",
+      newest: "最新优先",
+      oldest: "最早优先",
+      backToList: "返回博客列表",
+    },
     footer: "© 2026 Meka的作品集。保留所有权利。",
   },
 };
@@ -221,6 +249,7 @@ export const translations: Record<Locale, Messages> = {
 export const pageTitles = {
   home: "Meka's Portfolio",
   works: "Works | Meka's Portfolio",
+  blog: "Blog | Meka's Portfolio",
   contact: "Contact | Meka's Portfolio",
 } as const;
 

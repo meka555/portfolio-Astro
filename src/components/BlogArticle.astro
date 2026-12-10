@@ -1,0 +1,32 @@
+---
+import { translations, type Locale } from "../i18n";
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  date: string;
+}
+
+const { lang, title, description, date } = Astro.props;
+const t = translations[lang].blog;
+const dateLocale = lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : "en";
+const formattedDate = new Intl.DateTimeFormat(dateLocale, {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(new Date(`${date}T00:00:00Z`));
+---
+
+<article class="blog-article">
+  <a href={lang === "ja" ? "/blog" : `/${lang}/blog`} class="blog-back-link">
+    ← {t.backToList}
+  </a>
+  <header class="blog-article-header">
+    <time class="work-meta" datetime={date}>{formattedDate}</time>
+    <h2>{title}</h2>
+    <p>{description}</p>
+  </header>
+  <div class="blog-article-content">
+    <slot />
+  </div>
+</article>

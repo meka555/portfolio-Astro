@@ -8,6 +8,7 @@ Astroで構築したポートフォリオサイトです。日本語・英語・
 - ライトモード／ダークモードの切り替え（選択をブラウザーに保存）
 - 作品一覧の年代・ジャンルによる絞り込みと並べ替え
 - 作品の詳細表示と外部リンク
+- Markdownで管理できるブログ記事と新しい順・古い順の切り替え
 - スマートフォンに対応したレイアウト
 
 ## 使用技術
@@ -41,19 +42,29 @@ npm run preview
 ├─ scripts/
 │  └─ new-work.mjs
 └─ src/
+   ├─ blog/
+   │  └─ *.md
    ├─ pages/
    │  ├─ index.astro
    │  ├─ works.astro
    │  ├─ contact.astro
+   │  ├─ blog/
+   │  │  ├─ index.astro
+   │  │  └─ [slug].astro
    │  └─ [lang]/
    │     ├─ index.astro
    │     ├─ works.astro
-   │     └─ contact.astro
+   │     ├─ contact.astro
+   │     └─ blog/
+   │        ├─ index.astro
+   │        └─ [slug].astro
    ├─ components/
    │  ├─ Header.astro
    │  ├─ Footer.astro
    │  ├─ HomeContent.astro
    │  ├─ WorksContent.astro
+   │  ├─ BlogContent.astro
+   │  ├─ BlogArticle.astro
    │  ├─ ContactContent.astro
    │  └─ WorkCard.astro
    ├─ layouts/
@@ -62,6 +73,7 @@ npm run preview
    │  └─ *.md
    ├─ scripts/
    │  ├─ filter.ts
+   │  ├─ blogSort.ts
    │  ├─ workModal.ts
    │  └─ workSort.ts
    ├─ styles/
@@ -77,7 +89,8 @@ npm run preview
 - `src/layouts/Layout.astro`: 共通HTMLレイアウト、テーマ設定、ヘッダー・フッターを管理します。
 - `src/i18n.ts`: ナビゲーション、見出し、ボタンなど、ページ共通の翻訳文を管理します。
 - `src/works/`: 作品ごとのMarkdownデータを保存します。
-- `src/content.config.ts`: 作品データの項目と型を定義します。
+- `src/blog/`: ブログ記事ごとのMarkdownデータを保存します。
+- `src/content.config.ts`: 作品・ブログ記事データの項目と型を定義します。
 - `src/scripts/`: 作品の絞り込み、並べ替え、詳細モーダルのブラウザー処理です。
 - `scripts/new-work.mjs`: 対話形式で作品Markdownを作成する補助スクリプトです。
 - `src/styles/style.css`: サイト全体のスタイル、レスポンシブ表示、ライト／ダークテーマを定義します。
@@ -108,6 +121,25 @@ youtube_url: "https://example.com"
 ```sh
 node scripts/new-work.mjs
 ```
+
+## ブログ記事の追加
+
+`src/blog/` に記事ごとのMarkdownファイルを追加すると、ブログ一覧と記事ページが自動で生成されます。日付は `YYYY-MM-DD` 形式で記入し、一覧では新しい順・古い順に切り替えられます。
+
+```md
+---
+title: "記事タイトル"
+description: "一覧に表示する短い説明"
+date: "2026-12-10"
+image: "/images/example.jpg"
+---
+
+## 見出し
+
+本文をMarkdownで記述します。
+```
+
+画像を使わない場合は `image` を省略できます。記事URLはファイル名（拡張子を除く）になります。
 
 ## スキルの編集
 

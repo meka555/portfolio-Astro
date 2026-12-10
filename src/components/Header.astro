@@ -61,7 +61,7 @@ const languages: Array<{ locale: Locale; label: string }> = [
         <li><a href={localizedPath(lang, "/")}>{t.nav.about}</a></li>
         <li><a href={localizedPath(lang, "/works")}>{t.nav.works}</a></li>
         <li><a href={localizedPath(lang, "/contact")}>{t.nav.contact}</a></li>
-        <li><a href="https://blog.meka555.link/" target="_blank" rel="noopener noreferrer">{t.nav.blog}</a></li>
+        <li><a href={localizedPath(lang, "/blog")}>{t.nav.blog}</a></li>
     </ul>
   </nav>
 </header>

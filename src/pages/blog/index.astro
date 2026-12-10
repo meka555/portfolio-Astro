@@ -1,0 +1,11 @@
+---
+import BlogContent from "../../components/BlogContent.astro";
+import Layout from "../../layouts/Layout.astro";
+import { pageTitles } from "../../i18n";
+
+const lang = "ja";
+---
+
+<Layout title={pageTitles.blog} lang={lang}>
+  <BlogContent lang={lang} />
+</Layout>

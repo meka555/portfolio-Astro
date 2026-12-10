@@ -1,0 +1,15 @@
+---
+import BlogContent from "../../../components/BlogContent.astro";
+import Layout from "../../../layouts/Layout.astro";
+import { pageTitles, type Locale } from "../../../i18n";
+
+export function getStaticPaths() {
+  return ["en", "zh"].map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+---
+
+<Layout title={pageTitles.blog} lang={lang}>
+  <BlogContent lang={lang} />
+</Layout>
