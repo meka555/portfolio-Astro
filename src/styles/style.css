@@ -1,5 +1,6 @@
 :root {
     color-scheme: light;
+    scrollbar-gutter: stable;
     --page-bg: #fafafa;
     --surface: #fff;
     --text: #333;
@@ -151,6 +152,10 @@ main {
     max-width: 800px; /* パソコンで見ても横に広がりすぎないように制限 */
     margin: 40px auto;
     padding: 0 20px;
+}
+
+main.main-wide {
+    max-width: 1044px;
 }
 
 /* 各セクションの余白 */
@@ -338,11 +343,75 @@ h2 {
     text-underline-offset: 3px;
 }
 
+.blog-layout {
+    position: relative;
+}
+
 .blog-article {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 800px;
     padding: 24px;
     background-color: var(--surface);
     border-radius: 8px;
     box-shadow: 0 2px 4px var(--shadow);
+}
+
+.blog-toc-slot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 220px;
+}
+
+.blog-toc {
+    position: sticky;
+    top: 20px;
+    padding: 16px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.blog-toc summary {
+    color: var(--text);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.blog-toc summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.blog-toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.blog-toc nav {
+    margin-top: 12px;
+}
+
+.blog-toc li + li {
+    margin-top: 8px;
+}
+
+.blog-toc-subheading {
+    padding-left: 12px;
+}
+
+.blog-toc a {
+    color: var(--muted-text);
+    text-decoration: none;
+}
+
+.blog-toc a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .blog-back-link {
@@ -373,6 +442,19 @@ h2 {
 .blog-article-content img {
     max-width: 100%;
     height: auto;
+}
+
+.blog-image-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.blog-image-row img {
+    flex: 1 1 0;
+    width: calc(50% - 8px);
+    max-width: calc(50% - 8px);
+    min-width: 0;
 }
 
 .blog-article-content pre {
@@ -462,6 +544,20 @@ footer {
 }
 
 /* スマホなど画面が狭いときは自動で縦並びに戻す */
+@media (max-width: 1100px) {
+    main.main-wide {
+        max-width: 800px;
+    }
+    .blog-toc-slot {
+        position: static;
+        width: auto;
+        margin-bottom: 24px;
+    }
+    .blog-toc {
+        position: static;
+    }
+}
+
 @media (max-width: 760px) {
     header {
         padding: 20px 12px;
@@ -547,6 +643,13 @@ footer {
 }
 
 @media (max-width: 600px) {
+    .blog-image-row {
+        flex-direction: column;
+    }
+    .blog-image-row img {
+        width: 100%;
+        max-width: 100%;
+    }
     .work-item {
         flex-direction: column;
         align-items: flex-start;

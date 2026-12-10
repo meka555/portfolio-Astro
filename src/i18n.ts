@@ -74,6 +74,7 @@ interface Messages {
     newest: string;
     oldest: string;
     backToList: string;
+    tableOfContents: string;
   };
   footer: string;
 }
@@ -131,6 +132,7 @@ export const translations: Record<Locale, Messages> = {
       newest: "新しい順",
       oldest: "古い順",
       backToList: "ブログ一覧へ戻る",
+      tableOfContents: "目次",
     },
     footer: "© 2026 Meka's Portfolio. All rights reserved.",
   },
@@ -182,10 +184,11 @@ export const translations: Record<Locale, Messages> = {
     },
     blog: {
       heading: "Blog",
-      order: "Sort:",
+      order: "Sort：",
       newest: "Newest first",
       oldest: "Oldest first",
       backToList: "Back to blog",
+      tableOfContents: "Contents",
     },
     footer: "© 2026 Meka's Portfolio. All rights reserved.",
   },
@@ -241,6 +244,7 @@ export const translations: Record<Locale, Messages> = {
       newest: "最新优先",
       oldest: "最早优先",
       backToList: "返回博客列表",
+      tableOfContents: "目录",
     },
     footer: "© 2026 Meka的作品集。保留所有权利。",
   },

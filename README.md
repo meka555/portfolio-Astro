@@ -124,7 +124,7 @@ node scripts/new-work.mjs
 
 ## ブログ記事の追加
 
-`src/blog/` に記事ごとのMarkdownファイルを追加すると、ブログ一覧と記事ページが自動で生成されます。日付は `YYYY-MM-DD` 形式で記入し、一覧では新しい順・古い順に切り替えられます。
+`src/blog/` に記事ごとのMarkdownファイルを追加すると、ブログ一覧と記事ページが自動で生成されます。日付は `YYYY-MM-DD` 形式で記入し、一覧では新しい順・古い順に切り替えられます。記事本文の `##`・`###` 見出しから目次が自動生成されます。
 
 ```md
 ---
@@ -137,6 +137,23 @@ image: "/images/example.jpg"
 ## 見出し
 
 本文をMarkdownで記述します。
+```
+
+Frontmatterの`image`は記事一覧カード用です。本文の途中に画像を入れる場合は、画像を`public/images/`に置いて `![画像の説明](/images/ファイル名.jpg)` と記述します。2枚を横に並べる場合は、次のようにHTMLで囲みます。スマートフォンなど幅の狭い画面では縦並びになります。
+
+```html
+<div class="blog-image-row">
+  <img src="/images/photo-a.jpg" alt="写真Aの説明" />
+  <img src="/images/photo-b.jpg" alt="写真Bの説明" />
+</div>
+```
+
+リンクをクリックしたときに別タブで開くには、本文にHTMLのリンクを記述します。
+
+```html
+<a href="https://example.com" target="_blank" rel="noopener noreferrer">
+  リンク先を開く
+</a>
 ```
 
 画像を使わない場合は `image` を省略できます。記事URLはファイル名（拡張子を除く）になります。

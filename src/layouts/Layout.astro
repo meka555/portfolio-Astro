@@ -7,9 +7,10 @@ import { localizedPath, translations, type Locale } from "../i18n";
 interface Props {
   title: string;
   lang?: Locale;
+  wide?: boolean;
 }
 
-const { title, lang = "ja" } = Astro.props;
+const { title, lang = "ja", wide = false } = Astro.props;
 const pagePath = Astro.url.pathname
 	.replace(/^\/(?:en|zh)(?=\/|$)/, "")
 	.replace(/\/+$/, "") || "/";
@@ -39,7 +40,7 @@ const languagePaths: Record<Locale, string> = {
 	<body>
 		<Header lang={lang} languagePaths={languagePaths} />
 
-		<main>
+		<main class:list={{ "main-wide": wide }}>
 			<slot />
 		</main>
 

@@ -10,16 +10,17 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const lang = "ja";
 ---
 
-<Layout title={`${post.data.title} | ${pageTitles.blog}`} lang={lang}>
+<Layout title={`${post.data.title} | ${pageTitles.blog}`} lang={lang} wide>
   <BlogArticle
     lang={lang}
     title={post.data.title}
     description={post.data.description}
     date={post.data.date}
+    headings={headings}
   >
     <Content />
   </BlogArticle>

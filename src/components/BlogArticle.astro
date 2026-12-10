@@ -6,27 +6,47 @@ interface Props {
   title: string;
   description: string;
   date: string;
+  headings: Array<{ depth: number; text: string; slug: string }>;
 }
 
-const { lang, title, description, date } = Astro.props;
+const { lang, title, description, date, headings } = Astro.props;
 const t = translations[lang].blog;
 const dateLocale = lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : "en";
 const formattedDate = new Intl.DateTimeFormat(dateLocale, {
   dateStyle: "long",
   timeZone: "UTC",
 }).format(new Date(`${date}T00:00:00Z`));
+const tocHeadings = headings.filter((heading) => heading.depth >= 2 && heading.depth <= 3);
 ---
 
-<article class="blog-article">
-  <a href={lang === "ja" ? "/blog" : `/${lang}/blog`} class="blog-back-link">
-    ← {t.backToList}
-  </a>
-  <header class="blog-article-header">
-    <time class="work-meta" datetime={date}>{formattedDate}</time>
-    <h2>{title}</h2>
-    <p>{description}</p>
-  </header>
-  <div class="blog-article-content">
-    <slot />
-  </div>
-</article>
+<div class="blog-layout">
+  <article class="blog-article">
+    <a href={lang === "ja" ? "/blog" : `/${lang}/blog`} class="blog-back-link">
+      ← {t.backToList}
+    </a>
+    <header class="blog-article-header">
+      <time class="work-meta" datetime={date}>{formattedDate}</time>
+      <h2>{title}</h2>
+      <p>{description}</p>
+    </header>
+    {tocHeadings.length > 0 && (
+      <div class="blog-toc-slot">
+        <details class="blog-toc" open>
+          <summary>{t.tableOfContents}</summary>
+          <nav aria-label={t.tableOfContents}>
+            <ol>
+              {tocHeadings.map((heading) => (
+                <li class:list={{ "blog-toc-subheading": heading.depth === 3 }}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </details>
+      </div>
+    )}
+    <div class="blog-article-content">
+      <slot />
+    </div>
+  </article>
+</div>
