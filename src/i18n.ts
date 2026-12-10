@@ -11,6 +11,7 @@ interface Messages {
     blog: string;
   };
   theme: {
+    label: string;
     switchToDark: string;
     switchToLight: string;
   };
@@ -85,12 +86,16 @@ export const translations: Record<Locale, Messages> = {
     languageSwitcher: "言語切り替え",
     settings: "設定",
     nav: { about: "About", works: "Works", contact: "Contact", blog: "Blog" },
-    theme: { switchToDark: "ダークモードに切替", switchToLight: "ライトモードに切替" },
+    theme: {
+      label: "ダークモード",
+      switchToDark: "ダークモードに切替",
+      switchToLight: "ライトモードに切替",
+    },
     home: {
       title: "About Me",
       role: "芝浦工業大学デジクリ 22nd副部長",
       introduction: "主にDTM、たまにMOVIEとPGをやってたりやってなかったりします。",
-      worksButton: "過去作品を見る",
+      worksButton: "過去作品を見る↗",
       skillsTitle: "Skills",
       skillGroups: {
         system: "システム",
@@ -100,7 +105,7 @@ export const translations: Record<Locale, Messages> = {
         other: "その他",
       },
       skillNames: { ibisPaint: "アイビスペイント", driving: "運転", english: "英語" },
-      genreButton: "使用作品見る",
+      genreButton: "使用作品を見る↗",
     },
     contact: {
       title: "Contact",
@@ -141,12 +146,16 @@ export const translations: Record<Locale, Messages> = {
     languageSwitcher: "Language",
     settings: "Settings",
     nav: { about: "About", works: "Works", contact: "Contact", blog: "Blog" },
-    theme: { switchToDark: "Switch to dark mode", switchToLight: "Switch to light mode" },
+    theme: {
+      label: "DARK MODE",
+      switchToDark: "Switch to dark mode",
+      switchToLight: "Switch to light mode",
+    },
     home: {
       title: "About Me",
       role: "Vice President, Digicre (22nd generation), Shibaura Institute of Technology",
       introduction: "I mainly work on music production, and sometimes dabble in video and programming.",
-      worksButton: "View past works",
+      worksButton: "View past works↗",
       skillsTitle: "Skills",
       skillGroups: {
         system: "Software",
@@ -156,7 +165,7 @@ export const translations: Record<Locale, Messages> = {
         other: "Other",
       },
       skillNames: { ibisPaint: "ibisPaint", driving: "Driving", english: "English" },
-      genreButton: "Browse this genre",
+      genreButton: "Browse this genre↗",
     },
     contact: {
       title: "Contact",
@@ -197,12 +206,16 @@ export const translations: Record<Locale, Messages> = {
     languageSwitcher: "语言切换",
     settings: "设置",
     nav: { about: "About", works: "Works", contact: "Contact", blog: "Blog" },
-    theme: { switchToDark: "切换到深色模式", switchToLight: "切换到浅色模式" },
+    theme: {
+      label: "深色模式",
+      switchToDark: "切换到深色模式",
+      switchToLight: "切换到浅色模式",
+    },
     home: {
       title: "About Me",
       role: "芝浦工业大学 Digicre 第22届副部长",
       introduction: "主要进行音乐制作，偶尔也会尝试视频制作和编程。",
-      worksButton: "查看过往作品",
+      worksButton: "查看过往作品↗",
       skillsTitle: "技能",
       skillGroups: {
         system: "软件",
@@ -212,7 +225,7 @@ export const translations: Record<Locale, Messages> = {
         other: "其他",
       },
       skillNames: { ibisPaint: "ibisPaint", driving: "驾驶", english: "英语" },
-      genreButton: "查看此类别作品",
+      genreButton: "查看此类别作品↗",
     },
     contact: {
       title: "Contact",

@@ -9,9 +9,9 @@ const { lang } = Astro.props;
 const t = translations[lang].contact;
 
 const socialLinks = [
-  { key: "twitter", username: "@butsurimechamuz", url: "https://x.com/butsurimechamuz" },
-  { key: "github", username: "meka555", url: "https://github.com/meka555" },
-  { key: "club", username: "digicre.net", url: "https://digicre.net" },
+  { key: "twitter", username: "@butsurimechamuz↗", url: "https://x.com/butsurimechamuz" },
+  { key: "github", username: "meka555↗", url: "https://github.com/meka555" },
+  { key: "club", username: "digicre.net↗", url: "https://digicre.net" },
 ] as const;
 ---
 
@@ -21,7 +21,7 @@ const socialLinks = [
   <div class="contact-cards">
     <div class="contact-card">
       <h3 class="contact-card-label">{t.email}</h3>
-      <a href="mailto:contact@meka555.link">contact@meka555.link</a>
+      <a href="mailto:contact@meka555.link">contact@meka555.link↗</a>
     </div>
     {socialLinks.map(({ key, username, url }) => (
       <div class="contact-card">

@@ -1,0 +1,106 @@
+.home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin-top: 24px;
+}
+
+.home-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    width: fit-content;
+    min-height: 44px;
+}
+
+.skill-groups {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.skill-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px var(--shadow);
+}
+
+.skill-group-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.skill-group h3 {
+    margin: 0 0 16px;
+    font-size: 16px;
+}
+
+.skill-list {
+    list-style: disc;
+    padding-left: 20px;
+    margin: 0;
+}
+
+.skill-list li {
+    padding: 4px 0;
+}
+
+.skill-work-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 14px;
+}
+
+.contact-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px var(--shadow);
+}
+
+.contact-card-label {
+    margin: 0 0 16px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.contact-card a {
+    width: fit-content;
+    color: var(--muted-text);
+    font-size: 18px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.2s;
+}
+
+.contact-card a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.contact-social-placeholder {
+    color: var(--subtle-text);
+    font-size: 18px;
+}

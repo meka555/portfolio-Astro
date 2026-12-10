@@ -19,13 +19,12 @@ const formattedDate = new Intl.DateTimeFormat(dateLocale, {
 const tocHeadings = headings.filter((heading) => heading.depth >= 2 && heading.depth <= 3);
 ---
 
+<a href={lang === "ja" ? "/blog" : `/${lang}/blog`} class="blog-back-link">
+  ← {t.backToList}
+</a>
 <div class="blog-layout">
   <article class="blog-article">
-    <a href={lang === "ja" ? "/blog" : `/${lang}/blog`} class="blog-back-link">
-      ← {t.backToList}
-    </a>
     <header class="blog-article-header">
-      <time class="work-meta" datetime={date}>{formattedDate}</time>
       <h2>{title}</h2>
       <p>{description}</p>
     </header>

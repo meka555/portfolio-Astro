@@ -1,0 +1,181 @@
+.work-item {
+    background-color: var(--surface);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.work-item h3 {
+    margin-top: 0;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.filter-controls select {
+    padding: 6px 12px;
+    font-size: 14px;
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.work-meta {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--muted-text);
+    background-color: var(--soft-surface);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.work-thumb {
+    width: 220px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: block;
+}
+
+.work-info {
+    flex: 1;
+}
+
+.work-info h3 {
+    margin: 0 0 8px 0;
+}
+
+.work-info p {
+    margin: 0 0 12px 0;
+}
+
+.youtube-btn,
+.twitter-btn,
+.GitHub-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.youtube-btn {
+    background-color: #ff0000;
+}
+
+.youtube-btn:hover {
+    background-color: #b81414;
+}
+
+.twitter-btn {
+    background-color: #00acee;
+}
+
+.twitter-btn:hover {
+    background-color: #1381bb;
+}
+
+.GitHub-btn {
+    background-color: #202020;
+}
+
+.GitHub-btn:hover {
+    background-color: #000000;
+}
+
+.hidden {
+    display: none;
+}
+
+.no-works-message {
+    text-align: center;
+    padding: 2rem 1rem;
+    opacity: 0.8;
+}
+
+.work-card-title-btn {
+    padding: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.work-modal {
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    background-color: var(--surface);
+    color: var(--text);
+    max-width: 600px;
+    width: calc(100% - 32px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.work-modal::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.work-modal-content {
+    position: relative;
+    padding: 24px;
+}
+
+.work-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: var(--modal-close-bg);
+    color: var(--text);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.work-modal-close:hover {
+    background: var(--modal-close-hover);
+}
+
+.work-modal-image {
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.work-modal-body h3 {
+    margin-top: 6px;
+    margin-bottom: 10px;
+}
+
+.work-modal-tools {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.work-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}

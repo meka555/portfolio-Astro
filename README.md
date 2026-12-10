@@ -77,7 +77,14 @@ npm run preview
    │  ├─ workModal.ts
    │  └─ workSort.ts
    ├─ styles/
-   │  └─ style.css
+   │  ├─ style.css
+   │  ├─ tokens.css
+   │  ├─ layout.css
+   │  ├─ home.css
+   │  ├─ works.css
+   │  ├─ blog.css
+   │  ├─ controls.css
+   │  └─ responsive.css
    ├─ content.config.ts
    └─ i18n.ts
 ```
@@ -93,7 +100,7 @@ npm run preview
 - `src/content.config.ts`: 作品・ブログ記事データの項目と型を定義します。
 - `src/scripts/`: 作品の絞り込み、並べ替え、詳細モーダルのブラウザー処理です。
 - `scripts/new-work.mjs`: 対話形式で作品Markdownを作成する補助スクリプトです。
-- `src/styles/style.css`: サイト全体のスタイル、レスポンシブ表示、ライト／ダークテーマを定義します。
+- `src/styles/style.css`: 分割したCSSを読み込む入口です。個別のスタイルは `tokens.css`（色・変数）、`layout.css`（共通レイアウト）、`home.css`（ホーム・連絡先）、`works.css`、`blog.css`、`controls.css`（ボタン・リンク型コントロール）、`responsive.css` で管理します。
 
 ## 作品の追加と翻訳
 

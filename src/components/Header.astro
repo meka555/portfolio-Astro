@@ -32,15 +32,22 @@ const languages: Array<{ locale: Locale; label: string }> = [
         </svg>
       </button>
       <div class="header-controls" id="header-controls">
-        <button
-          id="theme-toggle"
-          class="theme-toggle"
-          type="button"
-          data-switch-to-dark={t.theme.switchToDark}
-          data-switch-to-light={t.theme.switchToLight}
-        >
-          {t.theme.switchToDark}
-        </button>
+        <div class="theme-control">
+          <span class="theme-toggle-label" aria-hidden="true">{t.theme.label}</span>
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label={t.theme.switchToDark}
+            aria-pressed="false"
+            data-switch-to-dark={t.theme.switchToDark}
+            data-switch-to-light={t.theme.switchToLight}
+          >
+            <span class="theme-toggle-state theme-toggle-off" aria-hidden="true">OFF</span>
+            <span class="theme-toggle-state theme-toggle-on" aria-hidden="true">ON</span>
+            <span class="theme-toggle-thumb" aria-hidden="true"></span>
+          </button>
+        </div>
         <nav class="language-switcher" aria-label={t.languageSwitcher}>
           {languages.map(({ locale, label }) => (
             <a
@@ -81,9 +88,13 @@ const languages: Array<{ locale: Locale; label: string }> = [
 
     const updateThemeToggle = () => {
       const isDark = document.documentElement.dataset.theme === "dark";
-      themeToggle.textContent = isDark
-        ? themeToggle.dataset.switchToLight ?? ""
-        : themeToggle.dataset.switchToDark ?? "";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute(
+        "aria-label",
+        isDark
+          ? themeToggle.dataset.switchToLight ?? ""
+          : themeToggle.dataset.switchToDark ?? "",
+      );
     };
 
     updateThemeToggle();
