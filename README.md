@@ -112,7 +112,7 @@ title: "作品タイトル（日本語）"
 description: "作品の説明（日本語）"
 description_en: "Work description in English."
 description_zh: "作品说明（简体中文）。"
-image: "/images/example.jpg"
+image: "/images/works/example.jpg"
 year: "2026"
 date: "2026-12"
 genre: "music"
@@ -121,7 +121,7 @@ youtube_url: "https://example.com"
 ---
 ```
 
-利用可能なジャンルは `music`（楽曲）、`movie`（映像）、`programming`（PG）、`illust`（イラスト）です。作品画像は `public/images/` に配置し、`image` には `/images/ファイル名` の形式で指定します。
+利用可能なジャンルは `music`（楽曲）、`movie`（映像）、`programming`（PG）、`illust`（イラスト）です。作品画像は `public/images/works/` に配置し、`image` には `/images/works/ファイル名` の形式で指定します。
 
 作品データは次のコマンドでも対話形式で追加できます。画面の案内に従ってタイトル、説明、翻訳、ジャンルなどを入力すると `src/works/` にMarkdownファイルが作成されます。ジャンルは番号で指定でき、複数選択も可能です。
 
@@ -138,7 +138,7 @@ node scripts/new-work.mjs
 title: "記事タイトル"
 description: "一覧に表示する短い説明"
 date: "2026-12-10"
-image: "/images/example.jpg"
+image: "/images/blog/example.jpg"
 ---
 
 ## 見出し
@@ -146,12 +146,12 @@ image: "/images/example.jpg"
 本文をMarkdownで記述します。
 ```
 
-Frontmatterの`image`は記事一覧カード用です。本文の途中に画像を入れる場合は、画像を`public/images/`に置いて `![画像の説明](/images/ファイル名.jpg)` と記述します。2枚を横に並べる場合は、次のようにHTMLで囲みます。スマートフォンなど幅の狭い画面では縦並びになります。
+ブログ用の画像は`public/images/blog/`に配置します。Frontmatterの`image`は記事一覧カード用です。本文の途中に画像を入れる場合は、`![画像の説明](/images/blog/ファイル名.jpg)` と記述します。2枚を横に並べる場合は、次のようにHTMLで囲みます。スマートフォンなど幅の狭い画面では縦並びになります。
 
 ```html
 <div class="blog-image-row">
-  <img src="/images/photo-a.jpg" alt="写真Aの説明" />
-  <img src="/images/photo-b.jpg" alt="写真Bの説明" />
+  <img src="/images/blog/photo-a.jpg" alt="写真Aの説明" />
+  <img src="/images/blog/photo-b.jpg" alt="写真Bの説明" />
 </div>
 ```
 
