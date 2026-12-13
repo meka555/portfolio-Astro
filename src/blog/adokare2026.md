@@ -245,10 +245,10 @@ image: "/images/blog/rn_image_picker_lib_temp_546e6649-5260-47b8-92b6-245e76a6d3
   有楽町線ユーザーにおける寝やすい電車席ティア表
 </a>
 
-- 21st/なめれすさんの「究極?のだし巻きをつくろう！」
-<!-- <a href="" target="_blank" rel="noopener noreferrer">
+- 21st/なめれすさんの
+<a href="https://note.com/royal_cougar6260/n/n8347e9884b42" target="_blank" rel="noopener noreferrer">
   究極?のだし巻きをつくろう！
-</a> -->
+</a>
 
 です。お楽しみに！
 
