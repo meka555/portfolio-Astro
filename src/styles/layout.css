@@ -27,6 +27,16 @@ header h1 {
     font-size: 24px;
 }
 
+header h1 a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+/* header h1 a:hover,
+header h1 a:focus-visible {
+    color: var(--accent);
+} */
+
 nav ul {
     list-style: none;
     padding: 0;

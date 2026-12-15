@@ -137,9 +137,9 @@ async function addWork() {
   const descriptionZh = await ask("説明文（簡体字中国語 / 空なら省略）");
   const imageInput = await ask("画像ファイル名（例: work.png / 空なら省略）");
   const image = imageInput
-    ? imageInput.startsWith("/images/")
+    ? imageInput.startsWith("/images/works/")
       ? imageInput
-      : `/images/${path.basename(imageInput)}`
+      : `/images/works/${path.basename(imageInput)}`
     : "";
   const year = await askYear();
   const month = year ? await askMonth() : "";
