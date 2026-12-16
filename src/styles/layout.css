@@ -4,6 +4,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-padding-top: 84px;
+}
+
 body {
     font-family: var(--font-sans);
     line-height: 1.7;
@@ -36,11 +40,13 @@ body {
     min-height: 60px;
     display: grid;
     grid-template-columns: auto 1fr auto;
+    grid-template-areas: "brand nav settings";
     align-items: center;
-    gap: 28px;
+    gap: 24px;
 }
 
 .site-brand {
+    grid-area: brand;
     margin: 0;
     font-size: 16px;
     font-weight: 700;
@@ -54,6 +60,7 @@ body {
     gap: 6px;
     color: var(--text);
     text-decoration: none;
+    white-space: nowrap;
 }
 
 .brand-prompt {
@@ -65,6 +72,11 @@ body {
 
 .site-brand a:hover .brand-text {
     color: var(--accent);
+}
+
+.primary-nav {
+    grid-area: nav;
+    min-width: 0;
 }
 
 .primary-nav ul {
@@ -113,6 +125,7 @@ body {
 }
 
 .header-settings {
+    grid-area: settings;
     position: relative;
     display: flex;
     align-items: center;
@@ -169,6 +182,7 @@ body {
     font-weight: 600;
     letter-spacing: 0.03em;
     line-height: 1.2;
+    white-space: nowrap;
 }
 
 .theme-toggle {
@@ -332,4 +346,49 @@ h2 {
 .footer-meta {
     font-family: var(--font-mono);
     font-size: 12px;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 380ms;
+    animation-timing-function: ease-in-out;
+}
+
+:root.theme-view-transition *,
+:root.theme-view-transition *::before,
+:root.theme-view-transition *::after {
+    transition: none !important;
+}
+
+:root.theme-css-transition body,
+:root.theme-css-transition .site-header,
+:root.theme-css-transition .site-footer,
+:root.theme-css-transition .profile-panel,
+:root.theme-css-transition .profile-meta-bar,
+:root.theme-css-transition .skill-group,
+:root.theme-css-transition .skill-chip,
+:root.theme-css-transition .skill-code,
+:root.theme-css-transition .contact-card,
+:root.theme-css-transition .contact-code,
+:root.theme-css-transition .filter-controls,
+:root.theme-css-transition .filter-controls select,
+:root.theme-css-transition .custom-select-trigger,
+:root.theme-css-transition .custom-select-menu,
+:root.theme-css-transition .work-item,
+:root.theme-css-transition .work-meta,
+:root.theme-css-transition .work-tool-tag,
+:root.theme-css-transition .work-modal,
+:root.theme-css-transition .blog-article,
+:root.theme-css-transition .blog-toc,
+:root.theme-css-transition .blog-back-link,
+:root.theme-css-transition .language-switcher,
+:root.theme-css-transition .language-switcher a,
+:root.theme-css-transition .home-action,
+:root.theme-css-transition .home-action-secondary,
+:root.theme-css-transition .skill-work-button {
+    transition:
+        background-color 380ms ease-in-out,
+        color 380ms ease-in-out,
+        border-color 380ms ease-in-out,
+        box-shadow 380ms ease-in-out;
 }

@@ -39,6 +39,8 @@ interface Messages {
     title: string;
     introduction: string;
     email: string;
+    emailNote: string;
+    socialsTitle: string;
     socials: {
       twitter: string;
       github: string;
@@ -111,6 +113,8 @@ export const translations: Record<Locale, Messages> = {
       title: "Contact",
       introduction: "何かありましたら、以下のメールアドレスよりお気軽にご連絡ください。",
       email: "メールアドレス",
+      emailNote: "※迷惑メール対策のため、「(at)」を「@」に置き換えて送信してください。",
+      socialsTitle: "各種SNS",
       socials: { twitter: "Twitter", github: "GitHub", club: "デジクリ(所属サークル)" },
     },
     works: {
@@ -171,6 +175,8 @@ export const translations: Record<Locale, Messages> = {
       title: "Contact",
       introduction: "Feel free to get in touch using the email address below.",
       email: "Email",
+      emailNote: "* To prevent spam, please replace \"(at)\" with \"@\" when sending an email.",
+      socialsTitle: "Socials & Links",
       socials: { twitter: "Twitter / X", github: "GitHub", club: "Digicre (student club)" },
     },
     works: {
@@ -231,6 +237,8 @@ export const translations: Record<Locale, Messages> = {
       title: "Contact",
       introduction: "如有事宜，欢迎通过以下邮箱联系我。",
       email: "电子邮箱",
+      emailNote: "※为防止垃圾邮件，发送时请将“(at)”替换为“@”。",
+      socialsTitle: "社交账号与链接",
       socials: { twitter: "Twitter / X", github: "GitHub", club: "Digicre（所属社团）" },
     },
     works: {

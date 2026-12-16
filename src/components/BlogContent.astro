@@ -18,13 +18,13 @@ const dateLocale = lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : "en";
 </div>
 
 <div class="filter-controls">
-  <label>
-    <span class="filter-label">{t.order}</span>
+  <div class="filter-field">
+    <label class="filter-label" for="blog-sort-order">{t.order}</label>
     <select id="blog-sort-order">
       <option value="desc">{t.newest}</option>
       <option value="asc">{t.oldest}</option>
     </select>
-  </label>
+  </div>
 </div>
 
 <div class="blog-grid">

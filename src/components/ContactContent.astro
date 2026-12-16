@@ -17,20 +17,31 @@ const socialLinks = [
 
 <section>
   <div class="section-header">
-    <span class="section-eyebrow">DIRECTORY / CHANNELS</span>
+    <span class="section-eyebrow">01 / DIRECT MAIL</span>
     <h2>{t.title}</h2>
   </div>
 
   <p class="contact-lead">{t.introduction}</p>
 
-  <div class="contact-cards">
-    <div class="contact-card">
-      <div class="contact-card-head">
-        <span class="contact-code">MAILTO</span>
-        <h3 class="contact-card-label">{t.email}</h3>
-      </div>
-      <a href="mailto:contact@meka555.link">contact@meka555.link↗</a>
+  <div class="contact-card contact-email-card">
+    <div class="contact-card-head">
+      <span class="contact-code">MAIL</span>
+      <h3 class="contact-card-label">{t.email}</h3>
     </div>
+    <div class="contact-email-body">
+      <p class="contact-email-address">contact<span class="contact-email-at">(at)</span>meka555.link</p>
+      <p class="contact-email-note">{t.emailNote}</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <span class="section-eyebrow">02 / SOCIAL &amp; LINKS</span>
+    <h2>{t.socialsTitle}</h2>
+  </div>
+
+  <div class="contact-cards">
     {socialLinks.map(({ code, key, username, url }) => (
       <div class="contact-card">
         <div class="contact-card-head">

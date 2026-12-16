@@ -7,25 +7,25 @@
     --radius-md: 6px;
     --radius-lg: 8px;
 
-    --page-bg: #f5f6f8;
-    --grid-dot: rgba(15, 23, 42, 0.065);
-    --surface: #ffffff;
-    --surface-subtle: #f9fafb;
-    --soft-surface: #eef1f5;
-    --header-bg: rgba(255, 255, 255, 0.88);
-    --text: #11151c;
+    --page-bg: #eef1f5;
+    --grid-dot: rgba(15, 23, 42, 0.055);
+    --surface: #f8f9fb;
+    --surface-subtle: #f2f4f7;
+    --soft-surface: #e5e9ef;
+    --header-bg: rgba(248, 249, 251, 0.88);
+    --text: #161b22;
     --muted-text: #4b5563;
     --subtle-text: #6b7280;
-    --border: #dde2e8;
-    --border-strong: #b6c0cc;
-    --input-border: #c5ced8;
+    --border: #d4dbe3;
+    --border-strong: #b3beca;
+    --input-border: #c2cbd6;
     --accent: #0969da;
     --accent-subtle: rgba(9, 105, 218, 0.08);
     --accent-border: rgba(9, 105, 218, 0.35);
     --shadow: rgba(15, 23, 42, 0.035);
     --shadow-elevated: 0 16px 40px rgba(15, 23, 42, 0.14);
-    --modal-close-bg: #eef1f5;
-    --modal-close-hover: #dfe4ec;
+    --modal-close-bg: #e7ebf0;
+    --modal-close-hover: #d9dfe7;
 
     --work-btn-text: #fff;
     --work-btn-ring: transparent;
@@ -39,18 +39,18 @@
 
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --page-bg: #0d1015;
-    --grid-dot: rgba(230, 237, 243, 0.055);
-    --surface: #151a21;
-    --surface-subtle: #11161d;
-    --soft-surface: #1e2530;
-    --header-bg: rgba(13, 16, 21, 0.86);
-    --text: #e6edf3;
+    --page-bg: #11151c;
+    --grid-dot: rgba(230, 237, 243, 0.05);
+    --surface: #181e26;
+    --surface-subtle: #141920;
+    --soft-surface: #212934;
+    --header-bg: rgba(17, 21, 28, 0.88);
+    --text: #dfe6ee;
     --muted-text: #9aa5b4;
     --subtle-text: #6e7a8a;
-    --border: #262f3b;
-    --border-strong: #3d4a5c;
-    --input-border: #333e4d;
+    --border: #2a3441;
+    --border-strong: #404e61;
+    --input-border: #364252;
     --accent: #58a6ff;
     --accent-subtle: rgba(88, 166, 255, 0.12);
     --accent-border: rgba(88, 166, 255, 0.42);

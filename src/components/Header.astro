@@ -141,12 +141,41 @@ const navItems = [
       );
     };
 
-    updateThemeToggle();
-    themeToggle.addEventListener("click", () => {
-      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    let transitionTimer;
+    const applyTheme = (nextTheme) => {
       document.documentElement.dataset.theme = nextTheme;
       localStorage.setItem("portfolio-theme", nextTheme);
       updateThemeToggle();
+    };
+
+    updateThemeToggle();
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const root = document.documentElement;
+
+      if (!prefersReducedMotion && typeof document.startViewTransition === "function") {
+        root.classList.add("theme-view-transition");
+        const vt = document.startViewTransition(() => {
+          applyTheme(nextTheme);
+        });
+        vt.finished.finally(() => {
+          root.classList.remove("theme-view-transition");
+        });
+        return;
+      }
+
+      if (!prefersReducedMotion) {
+        root.classList.add("theme-css-transition");
+        window.clearTimeout(transitionTimer);
+        applyTheme(nextTheme);
+        transitionTimer = window.setTimeout(() => {
+          root.classList.remove("theme-css-transition");
+        }, 420);
+        return;
+      }
+
+      applyTheme(nextTheme);
     });
   })();
 </script>

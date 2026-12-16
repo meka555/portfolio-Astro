@@ -1,4 +1,5 @@
 import { getWorkSortKey } from "./workSort";
+import { initCustomSelects } from "./customSelect";
 
 const yearSelect = document.getElementById("filter-year") as HTMLSelectElement | null;
 const genreSelect = document.getElementById("filter-genre") as HTMLSelectElement | null;
@@ -15,6 +16,8 @@ if (
 ) {
   genreSelect.value = requestedGenre;
 }
+
+initCustomSelects();
 
 function sortWorks() {
   if (!worksContainer || !sortSelect) return;

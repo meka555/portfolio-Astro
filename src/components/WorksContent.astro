@@ -22,17 +22,17 @@ const sortedWorks = [...works].sort((a, b) =>
 </div>
 
 <div class="filter-controls">
-  <label>
-    <span class="filter-label">{t.year}</span>
+  <div class="filter-field">
+    <label class="filter-label" for="filter-year">{t.year}</label>
     <select id="filter-year">
       <option value="all">{t.all}</option>
       <option value="2026">{t.year2026}</option>
       <option value="2025">{t.year2025}</option>
     </select>
-  </label>
+  </div>
 
-  <label>
-    <span class="filter-label">{t.genre}</span>
+  <div class="filter-field">
+    <label class="filter-label" for="filter-genre">{t.genre}</label>
     <select id="filter-genre">
       <option value="all">{t.genres.all}</option>
       <option value="music">{t.genres.music}</option>
@@ -40,15 +40,15 @@ const sortedWorks = [...works].sort((a, b) =>
       <option value="programming">{t.genres.programming}</option>
       <option value="illust">{t.genres.illust}</option>
     </select>
-  </label>
+  </div>
 
-  <label>
-    <span class="filter-label">{t.order}</span>
+  <div class="filter-field">
+    <label class="filter-label" for="sort-order">{t.order}</label>
     <select id="sort-order">
       <option value="desc">{t.newest}</option>
       <option value="asc">{t.oldest}</option>
     </select>
-  </label>
+  </div>
 </div>
 
 <div class="works-grid">
