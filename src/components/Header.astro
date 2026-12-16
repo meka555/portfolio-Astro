@@ -4,22 +4,50 @@ import { localizedPath, translations, type Locale } from "../i18n";
 interface Props {
   lang: Locale;
   languagePaths: Record<Locale, string>;
+  currentPath?: string;
 }
 
-const { lang, languagePaths } = Astro.props;
+const { lang, languagePaths, currentPath = "/" } = Astro.props;
 const t = translations[lang];
-const languages: Array<{ locale: Locale; label: string }> = [
-  { locale: "ja", label: "日本語" },
-  { locale: "en", label: "English" },
-  { locale: "zh", label: "简体中文" },
+const languages: Array<{ locale: Locale; label: string; code: string }> = [
+  { locale: "ja", label: "日本語", code: "JA" },
+  { locale: "en", label: "English", code: "EN" },
+  { locale: "zh", label: "简体中文", code: "ZH" },
+];
+
+const navItems = [
+  { href: localizedPath(lang, "/"), label: t.nav.about, active: currentPath === "/" },
+  { href: localizedPath(lang, "/works"), label: t.nav.works, active: currentPath === "/works" },
+  { href: localizedPath(lang, "/contact"), label: t.nav.contact, active: currentPath === "/contact" },
+  { href: localizedPath(lang, "/blog"), label: t.nav.blog, active: currentPath === "/blog" || currentPath.startsWith("/blog/") },
 ];
 ---
 
-<header>
-  <div class="header-title-row">
-    <h1>
-      <a href={localizedPath(lang, "/")}>{t.siteName}</a>
+<header class="site-header">
+  <div class="header-inner">
+    <h1 class="site-brand">
+      <a href={localizedPath(lang, "/")}>
+        <span class="brand-prompt" aria-hidden="true">~/</span>
+        <span class="brand-text">{t.siteName}</span>
+      </a>
     </h1>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={{ active: item.active }}
+              aria-current={item.active ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
     <div class="header-settings">
       <button
         id="header-settings-toggle"
@@ -29,11 +57,26 @@ const languages: Array<{ locale: Locale; label: string }> = [
         aria-controls="header-controls"
         aria-expanded="false"
       >
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <path fill="currentColor" d="M19.14 12.94a7.5 7.5 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.3 7.3 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.58.23-1.13.55-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.65 8.82a.5.5 0 0 0 .12.64L4.8 11.06a7.5 7.5 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.39 1.05.71 1.63.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54c.58-.23 1.13-.55 1.63-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7" />
         </svg>
       </button>
       <div class="header-controls" id="header-controls">
+        <nav class="language-switcher" aria-label={t.languageSwitcher}>
+          {languages.map(({ locale, label, code }) => (
+            <a
+              href={languagePaths[locale]}
+              lang={locale === "zh" ? "zh-CN" : locale}
+              title={label}
+              aria-label={label}
+              aria-current={lang === locale ? "page" : undefined}
+              class:list={{ active: lang === locale }}
+            >
+              {code}
+            </a>
+          ))}
+        </nav>
+        <span class="header-divider" aria-hidden="true"></span>
         <div class="theme-control">
           <span class="theme-toggle-label" aria-hidden="true">{t.theme.label}</span>
           <button
@@ -50,39 +93,38 @@ const languages: Array<{ locale: Locale; label: string }> = [
             <span class="theme-toggle-thumb" aria-hidden="true"></span>
           </button>
         </div>
-        <nav class="language-switcher" aria-label={t.languageSwitcher}>
-          {languages.map(({ locale, label }) => (
-            <a
-              href={languagePaths[locale]}
-              lang={locale === "zh" ? "zh-CN" : locale}
-              aria-current={lang === locale ? "page" : undefined}
-              class:list={{ active: lang === locale }}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
       </div>
     </div>
   </div>
-  <nav>
-    <ul>
-        <li><a href={localizedPath(lang, "/")}>{t.nav.about}</a></li>
-        <li><a href={localizedPath(lang, "/works")}>{t.nav.works}</a></li>
-        <li><a href={localizedPath(lang, "/contact")}>{t.nav.contact}</a></li>
-        <li><a href={localizedPath(lang, "/blog")}>{t.nav.blog}</a></li>
-    </ul>
-  </nav>
 </header>
 
 <script is:inline>
   (() => {
     const settingsToggle = document.getElementById("header-settings-toggle");
     const headerControls = document.getElementById("header-controls");
+    const closeSettings = () => {
+      settingsToggle?.setAttribute("aria-expanded", "false");
+      headerControls?.classList.remove("is-open");
+    };
     settingsToggle?.addEventListener("click", () => {
       const isExpanded = settingsToggle.getAttribute("aria-expanded") === "true";
       settingsToggle.setAttribute("aria-expanded", String(!isExpanded));
       headerControls?.classList.toggle("is-open", !isExpanded);
+    });
+    document.addEventListener("click", (event) => {
+      if (
+        headerControls?.classList.contains("is-open") &&
+        event.target instanceof Node &&
+        !headerControls.contains(event.target) &&
+        !settingsToggle?.contains(event.target)
+      ) {
+        closeSettings();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && headerControls?.classList.contains("is-open")) {
+        closeSettings();
+      }
     });
 
     const themeToggle = document.getElementById("theme-toggle");

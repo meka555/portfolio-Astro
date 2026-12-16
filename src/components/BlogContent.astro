@@ -12,11 +12,14 @@ const posts = (await getCollection("blog")).sort((a, b) => b.data.date.localeCom
 const dateLocale = lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : "en";
 ---
 
-<h2>{t.heading}</h2>
+<div class="section-header">
+  <span class="section-eyebrow">LOG / ARTICLES</span>
+  <h2>{t.heading}</h2>
+</div>
 
 <div class="filter-controls">
   <label>
-    {t.order}
+    <span class="filter-label">{t.order}</span>
     <select id="blog-sort-order">
       <option value="desc">{t.newest}</option>
       <option value="asc">{t.oldest}</option>
@@ -27,7 +30,7 @@ const dateLocale = lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : "en";
 <div class="blog-grid">
   {posts.map((post) => (
     <article class="work-item blog-card" data-date={post.data.date}>
-      {post.data.image && <img src={post.data.image} alt={post.data.title} class="work-thumb" />}
+      {post.data.image && <img src={post.data.image} alt={post.data.title} class="work-thumb" loading="lazy" />}
       <div class="work-info">
         <time class="work-meta" datetime={post.data.date}>
           {new Intl.DateTimeFormat(dateLocale, { dateStyle: "long", timeZone: "UTC" }).format(

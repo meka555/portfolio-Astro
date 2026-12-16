@@ -43,7 +43,7 @@ const languagePaths: Record<Locale, string> = {
 	</head>
 
 	<body>
-		<Header lang={lang} languagePaths={languagePaths} />
+		<Header lang={lang} languagePaths={languagePaths} currentPath={pagePath} />
 
 		<main class:list={{ "main-wide": wide }}>
 			<slot />

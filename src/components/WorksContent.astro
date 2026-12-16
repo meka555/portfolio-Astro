@@ -16,11 +16,14 @@ const sortedWorks = [...works].sort((a, b) =>
 );
 ---
 
-<h2>{t.heading}</h2>
+<div class="section-header">
+  <span class="section-eyebrow">ARCHIVE / PROJECTS</span>
+  <h2>{t.heading}</h2>
+</div>
 
 <div class="filter-controls">
   <label>
-    {t.year}
+    <span class="filter-label">{t.year}</span>
     <select id="filter-year">
       <option value="all">{t.all}</option>
       <option value="2026">{t.year2026}</option>
@@ -29,7 +32,7 @@ const sortedWorks = [...works].sort((a, b) =>
   </label>
 
   <label>
-    {t.genre}
+    <span class="filter-label">{t.genre}</span>
     <select id="filter-genre">
       <option value="all">{t.genres.all}</option>
       <option value="music">{t.genres.music}</option>
@@ -40,7 +43,7 @@ const sortedWorks = [...works].sort((a, b) =>
   </label>
 
   <label>
-    {t.order}
+    <span class="filter-label">{t.order}</span>
     <select id="sort-order">
       <option value="desc">{t.newest}</option>
       <option value="asc">{t.oldest}</option>

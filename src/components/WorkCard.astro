@@ -22,13 +22,24 @@ const sortDate = date ?? (year ? `${year}-00` : "0000-00");
 const displayGenre = genre
   ? genre.trim().split(/\s+/).map((value) => t.genres[value as keyof typeof t.genres] ?? value).join(", ")
   : "";
-const metaText = [year, displayGenre].filter(Boolean).join(" / ");
+const metaText = [date ?? year, displayGenre].filter(Boolean).join(" / ");
+const modalMetaText = [year, displayGenre].filter(Boolean).join(" / ");
+const toolList = tools
+  ? tools.split(",").map((item) => item.trim()).filter(Boolean)
+  : [];
 ---
 
 <article class="work-item" data-year={year ?? ""} data-date={sortDate} data-genre={genre ?? ""}>
-  <img src={image} alt={title} class="work-thumb"/>
+  <img src={image} alt={title} class="work-thumb" loading="lazy" />
   <div class="work-info">
-    {metaText && <span class="work-meta">{metaText}</span>}
+    {(metaText || toolList.length > 0) && (
+      <div class="work-meta-row">
+        {metaText && <span class="work-meta">{metaText}</span>}
+        {toolList.map((tool) => (
+          <span class="work-tool-tag">{tool}</span>
+        ))}
+      </div>
+    )}
     <h3>
       <button
         type="button"
@@ -36,7 +47,7 @@ const metaText = [year, displayGenre].filter(Boolean).join(" / ");
         data-title={title}
         data-description={description}
         data-image={image ?? ""}
-        data-meta={metaText}
+        data-meta={modalMetaText}
         data-tools={tools ?? ""}
         data-youtube-url={youtube_url ?? ""}
         data-twitter-url={twitter_url ?? ""}

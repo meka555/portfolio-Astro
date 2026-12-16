@@ -8,6 +8,9 @@ interface Props {
 const { lang } = Astro.props;
 ---
 
-<footer>
-  <p>{translations[lang].footer}</p>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copy">{translations[lang].footer}</p>
+    <p class="footer-meta">meka555.link // Built with Astro</p>
+  </div>
 </footer>
